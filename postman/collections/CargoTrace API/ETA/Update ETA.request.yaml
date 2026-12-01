@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{base_url}}/api/shipments/{{shipment_id}}/eta"
+method: PATCH
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "estimated_arrival_at": "2026-12-21T08:00:00+07:00",
+      "reason": "Port congestion"
+    }
+order: 1000

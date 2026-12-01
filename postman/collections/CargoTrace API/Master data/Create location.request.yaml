@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{base_url}}/api/locations"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "name": "Test Port",
+      "code": "TPT",
+      "type": "port",
+      "city": "Surabaya",
+      "country": "Indonesia",
+      "latitude": -7.2,
+      "longitude": 112.7
+    }
+order: 4000

@@ -11,10 +11,10 @@ class UserSeeder extends Seeder
     public function run(): void
     {
         $accounts = [
-            ['Admin CargoTrace', 'admin@cargotrace.test', UserRole::Admin, null],
-            ['Operator CargoTrace', 'operator@cargotrace.test', UserRole::Operator, null],
-            ['Customer One', 'customer1@cargotrace.test', UserRole::Customer, 'PT Nusantara Export'],
-            ['Customer Two', 'customer2@cargotrace.test', UserRole::Customer, 'CV Samudra Trading'],
+            ['Admin RAVUEL', 'admin@ravuel.id', UserRole::Admin, null],
+            ['Operator RAVUEL', 'operator@ravuel.id', UserRole::Operator, null],
+            ['Customer One', 'customer1@ravuel.id', UserRole::Customer, 'PT Nusantara Export'],
+            ['Customer Two', 'customer2@ravuel.id', UserRole::Customer, 'CV Samudra Trading'],
         ];
 
         foreach ($accounts as [$name, $email, $role, $company]) {

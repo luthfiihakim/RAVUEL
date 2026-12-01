@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{base_url}}/api/shipments/{{shipment_id}}/exceptions"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "type": "CUSTOMS_HOLD",
+      "severity": "HIGH",
+      "description": "Held for inspection"
+    }
+scripts:
+  - type: afterResponse
+    code: pm.collectionVariables.set('exception_id',pm.response.json().data.id);
+    language: text/javascript
+order: 2000

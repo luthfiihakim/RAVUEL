@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{base_url}}/api/shipments/{{shipment_id}}"
+method: PATCH
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "cargo_type": "Machinery"
+    }
+order: 4000

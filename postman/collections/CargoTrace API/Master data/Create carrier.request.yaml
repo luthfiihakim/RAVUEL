@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{base_url}}/api/carriers"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "name": "New Line",
+      "code": "NWL",
+      "mode": "sea",
+      "contact_email": "ops@newline.test",
+      "is_active": true
+    }
+order: 2000

@@ -1,0 +1,148 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/forms';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Figtree', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --color-gray-50: #F5F8FC;
+    --color-gray-100: #EBF0F7;
+    --color-gray-200: #D9E2EE;
+    --color-gray-300: #BCC9DA;
+    --color-gray-400: #8795AB;
+    --color-gray-500: #5B6B82;
+    --color-gray-600: #46566D;
+    --color-gray-700: #34435A;
+    --color-gray-800: #1F2E45;
+    --color-gray-900: #12203A;
+    --color-indigo-50: #EAF4FD;
+    --color-indigo-100: #D3E8FA;
+    --color-indigo-200: #A9D0F3;
+    --color-indigo-300: #78B3E8;
+    --color-indigo-400: #3F93D8;
+    --color-indigo-500: #1479C4;
+    --color-indigo-600: #0A64A8;
+    --color-indigo-700: #08508A;
+    --color-indigo-800: #0A406E;
+    --color-indigo-900: #0C3558;
+    --color-blue-50: #EDF7FD;
+    --color-blue-100: #D6EDFA;
+    --color-blue-200: #AEDBF5;
+    --color-blue-300: #82C8F0;
+    --color-blue-400: #56B4E9;
+    --color-blue-500: #2F9ADB;
+    --color-blue-600: #1B7DB8;
+    --color-blue-700: #166391;
+    --color-blue-800: #144F73;
+    --color-blue-900: #123F5B;
+    --color-green-50: #E6F6F1;
+    --color-green-100: #C6EBDF;
+    --color-green-200: #94D9C2;
+    --color-green-300: #5CC3A2;
+    --color-green-400: #26AC87;
+    --color-green-500: #009E73;
+    --color-green-600: #00855F;
+    --color-green-700: #006B4D;
+    --color-green-800: #00553E;
+    --color-green-900: #004232;
+    --color-red-50: #FDF0E8;
+    --color-red-100: #FADCC8;
+    --color-red-200: #F4B88F;
+    --color-red-300: #EC9156;
+    --color-red-400: #E06F26;
+    --color-red-500: #D55E00;
+    --color-red-600: #B84F00;
+    --color-red-700: #963F00;
+    --color-red-800: #7A3400;
+    --color-red-900: #5E2900;
+    --color-orange-50: #FFF6E5;
+    --color-orange-100: #FDE7BD;
+    --color-orange-200: #FAD184;
+    --color-orange-300: #F5BA4A;
+    --color-orange-400: #EDA91A;
+    --color-orange-500: #E69F00;
+    --color-orange-600: #BF7F00;
+    --color-orange-700: #965F00;
+    --color-orange-800: #744A00;
+    --color-orange-900: #5A3A00;
+    --color-amber-50: #FFF6E5;
+    --color-amber-100: #FDE7BD;
+    --color-amber-200: #FAD184;
+    --color-amber-300: #F5BA4A;
+    --color-amber-400: #EDA91A;
+    --color-amber-500: #E69F00;
+    --color-amber-600: #BF7F00;
+    --color-amber-700: #965F00;
+    --color-amber-800: #744A00;
+    --color-amber-900: #5A3A00;
+    --color-yellow-50: #FEFBE6;
+    --color-yellow-100: #FCF4B8;
+    --color-yellow-200: #F8EA85;
+    --color-yellow-300: #F3DD4F;
+    --color-yellow-400: #E8CE1F;
+    --color-yellow-500: #D9C400;
+    --color-yellow-600: #A89500;
+    --color-yellow-700: #7F6F00;
+    --color-yellow-800: #5F5300;
+    --color-yellow-900: #473E00;
+    --color-purple-50: #FBF1F6;
+    --color-purple-100: #F5DCE9;
+    --color-purple-200: #EAB9D3;
+    --color-purple-300: #DD93BA;
+    --color-purple-400: #CC79A7;
+    --color-purple-500: #B85F92;
+    --color-purple-600: #9A4A78;
+    --color-purple-700: #7B3A60;
+    --color-purple-800: #61304D;
+    --color-purple-900: #4A263B;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+        background-color: var(--color-gray-50);
+        color: var(--color-gray-800);
+    }
+
+    ::selection {
+        background-color: var(--color-indigo-200);
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    summary:focus-visible,
+    [tabindex]:focus-visible {
+        outline: 3px solid var(--color-indigo-500);
+        outline-offset: 2px;
+        border-radius: 0.375rem;
+    }
+
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+        outline: 3px solid var(--color-indigo-500);
+        outline-offset: 1px;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
+    }
+}

@@ -1,0 +1,22 @@
+$kind: http-request
+url: "{{base_url}}/api/register"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "name": "API User",
+      "email": "api.user@example.com",
+      "password": "password123",
+      "password_confirmation": "password123"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.collectionVariables.set('token',pm.response.json().data.token);
+    language: text/javascript
+order: 4000

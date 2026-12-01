@@ -1,6 +1,6 @@
 @php
     $editing = $shipment->exists;
-    $select = 'mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:border-indigo-500 focus:ring-indigo-500';
+    $select = 'mt-1 block w-full border-gray-300 rounded-lg shadow-sm focus:border-indigo-500 focus:ring-indigo-500';
     $initialItems = old('items', $editing
         ? $shipment->items->map(fn ($item) => [
             'description' => $item->description,
@@ -13,12 +13,12 @@
 
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">{{ $editing ? 'Edit '.$shipment->shipment_number : 'New shipment' }}</h2>
+        <h2 class="font-bold text-2xl text-gray-900 leading-tight">{{ $editing ? 'Edit '.$shipment->shipment_number : 'New shipment' }}</h2>
     </x-slot>
 
     <div class="py-8">
         <div class="max-w-4xl mx-auto sm:px-6 lg:px-8">
-            <form method="POST" action="{{ $editing ? route('shipments.update', $shipment) : route('shipments.store') }}" class="bg-white shadow-sm sm:rounded-lg p-6 space-y-6">
+            <form method="POST" action="{{ $editing ? route('shipments.update', $shipment) : route('shipments.store') }}" class="bg-white shadow-sm ring-1 ring-gray-200 rounded-xl p-6 space-y-6">
                 @csrf
                 @if ($editing)
                     @method('PUT')
@@ -144,19 +144,19 @@
         <div class="grid grid-cols-12 items-end gap-2">
             <div class="col-span-12 sm:col-span-5">
                 <label class="block text-xs font-medium text-gray-600">Description</label>
-                <input data-field="description" name="items[__INDEX__][description]" type="text" required class="mt-1 block w-full border-gray-300 rounded-md shadow-sm text-sm">
+                <input data-field="description" name="items[__INDEX__][description]" type="text" required class="mt-1 block w-full border-gray-300 rounded-lg shadow-sm text-sm">
             </div>
             <div class="col-span-4 sm:col-span-2">
                 <label class="block text-xs font-medium text-gray-600">Qty</label>
-                <input data-field="quantity" name="items[__INDEX__][quantity]" type="number" min="1" required class="mt-1 block w-full border-gray-300 rounded-md shadow-sm text-sm">
+                <input data-field="quantity" name="items[__INDEX__][quantity]" type="number" min="1" required class="mt-1 block w-full border-gray-300 rounded-lg shadow-sm text-sm">
             </div>
             <div class="col-span-4 sm:col-span-2">
                 <label class="block text-xs font-medium text-gray-600">Weight (kg)</label>
-                <input data-field="weight_kg" name="items[__INDEX__][weight_kg]" type="number" step="0.01" min="0" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm text-sm">
+                <input data-field="weight_kg" name="items[__INDEX__][weight_kg]" type="number" step="0.01" min="0" class="mt-1 block w-full border-gray-300 rounded-lg shadow-sm text-sm">
             </div>
             <div class="col-span-4 sm:col-span-2">
                 <label class="block text-xs font-medium text-gray-600">HS code</label>
-                <input data-field="hs_code" name="items[__INDEX__][hs_code]" type="text" maxlength="20" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm text-sm">
+                <input data-field="hs_code" name="items[__INDEX__][hs_code]" type="text" maxlength="20" class="mt-1 block w-full border-gray-300 rounded-lg shadow-sm text-sm">
             </div>
             <div class="col-span-12 sm:col-span-1 text-right">
                 <button type="button" data-remove class="text-sm text-red-600 hover:underline">Remove</button>
@@ -164,7 +164,7 @@
         </div>
     </template>
 
-    <script>
+    <script nonce="{{ $cspNonce ?? '' }}">
         const container = document.getElementById('items');
         const template = document.getElementById('item-template');
         let index = 0;

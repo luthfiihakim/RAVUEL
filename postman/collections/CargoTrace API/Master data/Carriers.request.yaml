@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{base_url}}/api/carriers"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: mode
+    value: sea
+    disabled: true
+  - key: search
+    value: ""
+    disabled: true
+order: 1000

@@ -2,12 +2,12 @@
 
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">{{ $editing ? 'Edit carrier' : 'New carrier' }}</h2>
+        <h2 class="font-bold text-2xl text-gray-900 leading-tight">{{ $editing ? 'Edit carrier' : 'New carrier' }}</h2>
     </x-slot>
 
     <div class="py-8">
         <div class="max-w-2xl mx-auto sm:px-6 lg:px-8">
-            <form method="POST" action="{{ $editing ? route('carriers.update', $carrier) : route('carriers.store') }}" class="bg-white shadow-sm sm:rounded-lg p-6 space-y-4">
+            <form method="POST" action="{{ $editing ? route('carriers.update', $carrier) : route('carriers.store') }}" class="bg-white shadow-sm ring-1 ring-gray-200 rounded-xl p-6 space-y-4">
                 @csrf
                 @if ($editing)
                     @method('PUT')
@@ -27,7 +27,7 @@
 
                 <div>
                     <x-input-label for="mode" value="Mode" />
-                    <select id="mode" name="mode" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:border-indigo-500 focus:ring-indigo-500" required>
+                    <select id="mode" name="mode" class="mt-1 block w-full border-gray-300 rounded-lg shadow-sm focus:border-indigo-500 focus:ring-indigo-500" required>
                         @foreach ($modes as $mode)
                             <option value="{{ $mode->value }}" @selected(old('mode', $carrier->mode?->value) === $mode->value)>{{ $mode->label() }}</option>
                         @endforeach

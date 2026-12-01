@@ -2,8 +2,11 @@
     <x-slot name="header">
         <div class="flex items-center justify-between">
             <div class="flex items-center gap-3">
-                <h2 class="font-semibold text-xl text-gray-800 leading-tight">{{ $shipment->shipment_number }}</h2>
+                <h2 class="font-bold text-2xl text-gray-900 leading-tight">{{ $shipment->shipment_number }}</h2>
                 <x-status-badge :status="$shipment->current_status" />
+                @if ($shipment->is_delayed)
+                    <x-severity-badge :severity="$shipment->delay_severity" label="Delayed" />
+                @endif
             </div>
             <div class="flex items-center gap-4 text-sm">
                 @can('update', $shipment)
@@ -22,10 +25,10 @@
     </x-slot>
 
     <div class="py-8">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
             <x-flash />
 
-            <div class="bg-white shadow-sm sm:rounded-lg p-6">
+            <div class="bg-white shadow-sm ring-1 ring-gray-200 rounded-xl p-6">
                 <dl class="grid grid-cols-1 gap-x-6 gap-y-4 text-sm sm:grid-cols-3">
                     <div>
                         <dt class="text-gray-500">Customer</dt>
@@ -61,21 +64,25 @@
                         <dt class="text-gray-500">Expected departure</dt>
                         <dd class="font-medium text-gray-900">{{ $shipment->expected_departure_at->format('d M Y H:i') }}</dd>
                     </div>
-                    <div>
-                        <dt class="text-gray-500">Expected arrival</dt>
-                        <dd class="font-medium text-gray-900">{{ $shipment->expected_arrival_at->format('d M Y H:i') }}</dd>
-                    </div>
-                    <div>
-                        <dt class="text-gray-500">Estimated arrival</dt>
-                        <dd class="font-medium text-gray-900">{{ $shipment->estimated_arrival_at->format('d M Y H:i') }}</dd>
-                    </div>
                 </dl>
             </div>
 
-            <div class="bg-white shadow-sm sm:rounded-lg overflow-x-auto">
+            @include('shipments._map')
+
+            @include('shipments._eta')
+
+            @include('shipments._exceptions')
+
+            @include('shipments._timeline')
+
+            @if ($canAddTracking)
+                @include('shipments._tracking-form')
+            @endif
+
+            <div class="bg-white shadow-sm ring-1 ring-gray-200 rounded-xl overflow-x-auto">
                 <div class="px-6 py-4 font-semibold text-gray-800">Items</div>
                 <table class="min-w-full divide-y divide-gray-200 text-sm">
-                    <thead class="bg-gray-50 text-left text-xs font-semibold uppercase text-gray-500">
+                    <thead class="bg-gray-50 text-left text-xs font-semibold uppercase tracking-wide text-gray-600">
                         <tr>
                             <th class="px-4 py-3">Description</th>
                             <th class="px-4 py-3">Quantity</th>

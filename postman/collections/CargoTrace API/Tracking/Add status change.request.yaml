@@ -1,0 +1,16 @@
+$kind: http-request
+url: "{{base_url}}/api/shipments/{{shipment_id}}/tracking"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "event_type": "STATUS_CHANGE",
+      "status": "BOOKED",
+      "occurred_at": "2026-11-24T09:00:00+07:00",
+      "description": "Booking confirmed"
+    }
+order: 2000
