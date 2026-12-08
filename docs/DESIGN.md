@@ -53,3 +53,22 @@ Status chart colours: Created `#C3CDDA`, Booked `#56B4E9`, Picked up `#CC79A7`, 
 - Skip-to-content link, visible 3 px focus outline on every interactive element.
 - `prefers-reduced-motion` disables transitions.
 - Interface font: Figtree with system fallbacks.
+
+## Navigation bar and live ticker
+
+Both appear on every page that uses the authenticated layout (`layouts/app.blade.php`), for every role, so the look and the position never change between screens. Guest pages (login, register) do not show them.
+
+**Coloured menu.** The main bar uses a blue gradient (`indigo-800` to `indigo-600`) with a white wordmark. Each item has its own outline icon and accent colour (dashboard blue, shipments orange, map green, carriers purple, locations yellow, scenarios blue, audit log grey). The current page is a white pill with a stronger icon colour, and is also marked with `aria-current="page"` and semibold text, so the state does not depend on colour. Between 1024 px and 1279 px only the active item shows its label (other items keep a tooltip), below 1024 px the menu collapses into the hamburger panel with icons and labels.
+
+**Ticker (`components/ticker.blade.php`).** A dark strip above the menu with a pulsing LIVE marker and scrolling messages, built by `App\Services\TickerService`:
+
+| Audience | Messages |
+|---|---|
+| Everyone | welcome line with role, unread notifications, delay thresholds per scenario (read from the database), append-only timeline reminder, map hint |
+| Customer | own active shipments, most delayed own shipment, next arrival and ETA, last delivery |
+| Admin and operator | network figures (active, delayed, open exceptions), most delayed shipment with scenario, deliveries today |
+| Admin only | audit events in the last 24 hours |
+
+Data is scoped with the same rules as the rest of the app (a customer never sees another customer's shipment) and cached per user for 60 seconds.
+
+Accessibility: tone is always paired with an icon (warning triangle, check, clock...), the strip pauses on hover and keyboard focus, has a pause button (WCAG 2.2.2), the duplicate copy used for the seamless loop is `aria-hidden`, and with `prefers-reduced-motion` the animation stops and the strip becomes a horizontally scrollable line.

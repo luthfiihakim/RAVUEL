@@ -17,6 +17,10 @@
     <a href="#main" class="sr-only rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50">Skip to content</a>
 
     <div class="flex min-h-screen flex-col">
+        @auth
+            <x-ticker />
+        @endauth
+
         @include('layouts.navigation')
 
         @isset($header)
