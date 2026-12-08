@@ -3,14 +3,17 @@
 namespace App\Services;
 
 use App\Enums\ShipmentStatus;
+use App\Enums\TrackingEventType;
 use App\Models\Shipment;
 use App\Models\User;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 
 class ShipmentService
 {
-    public function __construct(private TrackingService $tracking)
+    public function __construct(private TrackingService $tracking, private EtaService $eta)
     {
     }
 
@@ -44,6 +47,50 @@ class ShipmentService
             $shipment->update($data);
             $shipment->items()->delete();
             $shipment->items()->createMany($items);
+
+            $this->eta->refresh($shipment->load('scenario'));
+
+            return $shipment;
+        });
+    }
+
+    public function updateEta(Shipment $shipment, string $newEta, string $reason, User $actor): Shipment
+    {
+        return DB::transaction(function () use ($shipment, $newEta, $reason, $actor) {
+            $shipment = Shipment::query()->whereKey($shipment->getKey())->lockForUpdate()->firstOrFail();
+
+            if ($shipment->current_status->isTerminal()) {
+                throw ValidationException::withMessages([
+                    'estimated_arrival_at' => "ETA cannot be changed for a {$shipment->current_status->label()} shipment.",
+                ]);
+            }
+
+            $new = Carbon::parse($newEta)->startOfSecond();
+            $old = $shipment->estimated_arrival_at;
+
+            if ($new->lte($shipment->expected_departure_at)) {
+                throw ValidationException::withMessages([
+                    'estimated_arrival_at' => 'Estimated arrival must be after the expected departure.',
+                ]);
+            }
+
+            if ($new->equalTo($old)) {
+                throw ValidationException::withMessages([
+                    'estimated_arrival_at' => 'The new ETA is the same as the current ETA.',
+                ]);
+            }
+
+            $shipment->estimated_arrival_at = $new;
+            $shipment->save();
+
+            $this->eta->refresh($shipment);
+
+            $this->tracking->recordSystemEvent(
+                $shipment,
+                TrackingEventType::EtaUpdate,
+                "ETA changed from {$old->format('d M Y H:i')} to {$new->format('d M Y H:i')}. Reason: {$reason}",
+                $actor
+            );
 
             return $shipment;
         });

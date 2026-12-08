@@ -2,6 +2,7 @@
 
 namespace App\Policies;
 
+use App\Enums\ShipmentStatus;
 use App\Enums\UserRole;
 use App\Models\Shipment;
 use App\Models\User;
@@ -42,5 +43,16 @@ class ShipmentPolicy
     {
         return $user->hasRole(UserRole::Admin, UserRole::Operator)
             && ! $shipment->current_status->isTerminal();
+    }
+
+    public function updateEta(User $user, Shipment $shipment): bool
+    {
+        return $this->addTracking($user, $shipment);
+    }
+
+    public function manageExceptions(User $user, Shipment $shipment): bool
+    {
+        return $user->hasRole(UserRole::Admin, UserRole::Operator)
+            && $shipment->current_status !== ShipmentStatus::Cancelled;
     }
 }

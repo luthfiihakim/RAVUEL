@@ -22,6 +22,7 @@
                             <th class="px-4 py-3">Carrier</th>
                             <th class="px-4 py-3">Scenario</th>
                             <th class="px-4 py-3">Status</th>
+                            <th class="px-4 py-3">Delay</th>
                             <th class="px-4 py-3">Expected arrival</th>
                         </tr>
                     </thead>
@@ -36,10 +37,17 @@
                                 <td class="px-4 py-3">{{ $shipment->carrier->name }}</td>
                                 <td class="px-4 py-3">{{ $shipment->scenario->code }}</td>
                                 <td class="px-4 py-3"><x-status-badge :status="$shipment->current_status" /></td>
+                                <td class="px-4 py-3">
+                                    @if ($shipment->is_delayed)
+                                        <x-severity-badge :severity="$shipment->delay_severity" />
+                                    @else
+                                        <span class="text-gray-400">—</span>
+                                    @endif
+                                </td>
                                 <td class="px-4 py-3">{{ $shipment->expected_arrival_at->format('d M Y H:i') }}</td>
                             </tr>
                         @empty
-                            <tr><td colspan="7" class="px-4 py-6 text-center text-gray-500">No shipments found.</td></tr>
+                            <tr><td colspan="8" class="px-4 py-6 text-center text-gray-500">No shipments found.</td></tr>
                         @endforelse
                     </tbody>
                 </table>

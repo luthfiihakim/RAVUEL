@@ -4,6 +4,9 @@
             <div class="flex items-center gap-3">
                 <h2 class="font-semibold text-xl text-gray-800 leading-tight">{{ $shipment->shipment_number }}</h2>
                 <x-status-badge :status="$shipment->current_status" />
+                @if ($shipment->is_delayed)
+                    <x-severity-badge :severity="$shipment->delay_severity" label="Delayed" />
+                @endif
             </div>
             <div class="flex items-center gap-4 text-sm">
                 @can('update', $shipment)
@@ -61,16 +64,12 @@
                         <dt class="text-gray-500">Expected departure</dt>
                         <dd class="font-medium text-gray-900">{{ $shipment->expected_departure_at->format('d M Y H:i') }}</dd>
                     </div>
-                    <div>
-                        <dt class="text-gray-500">Expected arrival</dt>
-                        <dd class="font-medium text-gray-900">{{ $shipment->expected_arrival_at->format('d M Y H:i') }}</dd>
-                    </div>
-                    <div>
-                        <dt class="text-gray-500">{{ $shipment->delivered_at ? 'Delivered at' : 'Estimated arrival' }}</dt>
-                        <dd class="font-medium text-gray-900">{{ ($shipment->delivered_at ?? $shipment->estimated_arrival_at)->format('d M Y H:i') }}</dd>
-                    </div>
                 </dl>
             </div>
+
+            @include('shipments._eta')
+
+            @include('shipments._exceptions')
 
             @include('shipments._timeline')
 

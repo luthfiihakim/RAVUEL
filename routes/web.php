@@ -1,8 +1,11 @@
 <?php
 
 use App\Http\Controllers\CarrierController;
+use App\Http\Controllers\EtaController;
+use App\Http\Controllers\ExceptionController;
 use App\Http\Controllers\LocationController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ScenarioController;
 use App\Http\Controllers\ShipmentController;
 use App\Http\Controllers\TrackingEventController;
 use Illuminate\Support\Facades\Route;
@@ -22,8 +25,13 @@ Route::middleware('auth')->group(function () {
 
     Route::resource('shipments', ShipmentController::class);
     Route::post('shipments/{shipment}/tracking', [TrackingEventController::class, 'store'])->name('shipments.tracking.store');
+    Route::patch('shipments/{shipment}/eta', [EtaController::class, 'update'])->name('shipments.eta.update');
+    Route::post('shipments/{shipment}/exceptions', [ExceptionController::class, 'store'])->name('shipments.exceptions.store');
+    Route::patch('exceptions/{exception}', [ExceptionController::class, 'update'])->name('exceptions.update');
+
     Route::resource('carriers', CarrierController::class)->except('show');
     Route::resource('locations', LocationController::class)->except('show');
+    Route::resource('scenarios', ScenarioController::class)->only(['index', 'edit', 'update']);
 });
 
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () {

@@ -14,6 +14,10 @@ use Illuminate\Validation\ValidationException;
 
 class TrackingService
 {
+    public function __construct(private EtaService $eta)
+    {
+    }
+
     public function recordCreated(Shipment $shipment, User $actor): TrackingEvent
     {
         $origin = Location::findOrFail($shipment->origin_location_id);
@@ -28,6 +32,23 @@ class TrackingService
             'occurred_at' => now(),
             'description' => 'Shipment created.',
         ], $actor);
+    }
+
+    public function recordSystemEvent(Shipment $shipment, TrackingEventType $type, string $description, User $actor, bool $isException = false): TrackingEvent
+    {
+        $at = now();
+        $latest = TrackingEvent::query()->where('shipment_id', $shipment->id)->max('occurred_at');
+
+        if ($latest !== null && $at->lt(Carbon::parse($latest))) {
+            $at = Carbon::parse($latest);
+        }
+
+        return $this->persist($shipment, [
+            'event_type' => $type,
+            'status_after' => $shipment->current_status,
+            'occurred_at' => $at,
+            'description' => $description,
+        ], $actor, $isException);
     }
 
     public function addEvent(Shipment $shipment, array $data, User $actor): TrackingEvent
@@ -61,12 +82,12 @@ class TrackingService
         });
     }
 
-    private function persist(Shipment $shipment, array $attributes, User $actor): TrackingEvent
+    private function persist(Shipment $shipment, array $attributes, User $actor, bool $isException = false): TrackingEvent
     {
         $event = new TrackingEvent($attributes);
         $event->shipment_id = $shipment->id;
         $event->created_by = $actor->id;
-        $event->is_exception = false;
+        $event->is_exception = $isException;
         $event->save();
 
         if ($shipment->current_status !== $attributes['status_after']) {
@@ -77,6 +98,10 @@ class TrackingService
             }
 
             $shipment->save();
+
+            if ($attributes['status_after']->isTerminal()) {
+                $this->eta->refresh($shipment);
+            }
         }
 
         return $event;

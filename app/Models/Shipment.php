@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\Severity;
 use App\Enums\ShipmentStatus;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -39,6 +40,7 @@ class Shipment extends Model
             'current_status' => ShipmentStatus::class,
             'is_delayed' => 'boolean',
             'delay_minutes' => 'integer',
+            'delay_severity' => Severity::class,
         ];
     }
 
@@ -89,6 +91,11 @@ class Shipment extends Model
     public function trackingEvents(): HasMany
     {
         return $this->hasMany(TrackingEvent::class)->orderBy('occurred_at')->orderBy('id');
+    }
+
+    public function exceptions(): HasMany
+    {
+        return $this->hasMany(ShipmentException::class)->orderByDesc('detected_at')->orderByDesc('id');
     }
 
     public function currentLocationEvent(): ?TrackingEvent

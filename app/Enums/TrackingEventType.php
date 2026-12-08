@@ -6,6 +6,7 @@ enum TrackingEventType: string
 {
     case StatusChange = 'STATUS_CHANGE';
     case Checkpoint = 'CHECKPOINT';
+    case EtaUpdate = 'ETA_UPDATE';
     case Exception = 'EXCEPTION';
 
     public function label(): string
@@ -13,6 +14,7 @@ enum TrackingEventType: string
         return match ($this) {
             self::StatusChange => 'Status change',
             self::Checkpoint => 'Checkpoint',
+            self::EtaUpdate => 'ETA update',
             self::Exception => 'Exception',
         };
     }
