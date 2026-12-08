@@ -33,8 +33,10 @@ class SecurityHeadersTest extends TestCase
         $this->assertFalse($response->headers->has('X-Powered-By'));
     }
 
-    public function test_csp_defaults_to_report_only(): void
+    public function test_csp_report_only_mode_does_not_enforce(): void
     {
+        config(['security.csp_mode' => 'report-only']);
+
         $response = $this->get('/login');
 
         $this->assertTrue($response->headers->has('Content-Security-Policy-Report-Only'));
