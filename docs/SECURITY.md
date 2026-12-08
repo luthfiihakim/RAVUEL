@@ -23,6 +23,8 @@
 
 `CSP_MODE` accepts `report-only` (default, the browser only logs violations), `enforce` and `off`. Switch to `enforce` after opening every page once with the browser console open and seeing no "Content Security Policy" messages.
 
+While the Vite dev server is running (`public/hot` exists) the policy also allows `http:` and `ws:` sources, because Vite may listen on an IPv6 address that CSP cannot express. This relaxation never applies in production, where no `hot` file exists.
+
 Known trade-off: Alpine.js evaluates expressions, so `script-src` contains `'unsafe-eval'`. Inline scripts must carry `nonce="{{ $cspNonce ?? '' }}"`. External scripts are limited to `'self'` and `https://unpkg.com` (Leaflet, pinned with Subresource Integrity). Map tiles come from OpenStreetMap, fonts from fonts.bunny.net.
 
 ## Deployment checklist
