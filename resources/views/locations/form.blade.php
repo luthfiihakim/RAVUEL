@@ -13,6 +13,16 @@
                     @method('PUT')
                 @endif
 
+                <div class="rounded-md border border-dashed border-gray-300 p-4 space-y-3" id="geo-box" data-url="{{ route('locations.geocode') }}">
+                    <x-input-label for="geo-q" value="Find coordinates (optional)" />
+                    <div class="flex gap-2">
+                        <x-text-input id="geo-q" type="text" class="block w-full" placeholder="e.g. Tanjung Priok, Jakarta" autocomplete="off" />
+                        <button type="button" id="geo-search" class="shrink-0 rounded-md border border-gray-300 bg-white px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50">Search</button>
+                    </div>
+                    <p id="geo-message" class="text-sm text-gray-500"></p>
+                    <ul id="geo-results" class="divide-y divide-gray-100 text-sm"></ul>
+                </div>
+
                 <div>
                     <x-input-label for="name" value="Name" />
                     <x-text-input id="name" name="name" type="text" class="mt-1 block w-full" :value="old('name', $location->name)" required />
@@ -72,4 +82,78 @@
             </form>
         </div>
     </div>
+
+    <script>
+        (function () {
+            const box = document.getElementById('geo-box');
+            const input = document.getElementById('geo-q');
+            const button = document.getElementById('geo-search');
+            const message = document.getElementById('geo-message');
+            const list = document.getElementById('geo-results');
+
+            const setField = function (id, value) {
+                const field = document.getElementById(id);
+                if (field) { field.value = value; }
+            };
+
+            const search = function () {
+                const q = input.value.trim();
+                list.replaceChildren();
+
+                if (q.length < 3) {
+                    message.textContent = 'Type at least 3 characters.';
+                    return;
+                }
+
+                message.textContent = 'Searching…';
+                button.disabled = true;
+
+                fetch(box.dataset.url + '?q=' + encodeURIComponent(q), {
+                    headers: { 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+                    credentials: 'same-origin'
+                })
+                    .then(function (response) {
+                        return response.json().then(function (body) { return { ok: response.ok, body: body }; });
+                    })
+                    .then(function (result) {
+                        if (!result.ok) {
+                            message.textContent = result.body.message || 'Search is unavailable. Enter the coordinates manually.';
+                            return;
+                        }
+
+                        const rows = result.body.data;
+                        message.textContent = rows.length ? 'Choose a result to fill in the fields.' : 'No results. Enter the coordinates manually.';
+
+                        rows.forEach(function (row) {
+                            const item = document.createElement('li');
+                            const pick = document.createElement('button');
+                            pick.type = 'button';
+                            pick.className = 'w-full px-2 py-2 text-left hover:bg-gray-50';
+                            pick.textContent = [row.name, row.region, row.country].filter(Boolean).join(', ') + '  (' + row.latitude + ', ' + row.longitude + ')';
+                            pick.addEventListener('click', function () {
+                                setField('city', row.name);
+                                setField('country', row.country);
+                                setField('latitude', row.latitude);
+                                setField('longitude', row.longitude);
+                                message.textContent = 'Fields filled in. Check them before saving.';
+                                list.replaceChildren();
+                            });
+                            item.appendChild(pick);
+                            list.appendChild(item);
+                        });
+                    })
+                    .catch(function () {
+                        message.textContent = 'Search is unavailable. Enter the coordinates manually.';
+                    })
+                    .finally(function () {
+                        button.disabled = false;
+                    });
+            };
+
+            button.addEventListener('click', search);
+            input.addEventListener('keydown', function (event) {
+                if (event.key === 'Enter') { event.preventDefault(); search(); }
+            });
+        })();
+    </script>
 </x-app-layout>

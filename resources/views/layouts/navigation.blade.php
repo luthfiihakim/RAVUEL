@@ -15,6 +15,9 @@
                     <x-nav-link :href="route('shipments.index')" :active="request()->routeIs('shipments.*')">
                         Shipments
                     </x-nav-link>
+                    <x-nav-link :href="route('map.index')" :active="request()->routeIs('map.*')">
+                        Map
+                    </x-nav-link>
                     @can('viewAny', \App\Models\Carrier::class)
                         <x-nav-link :href="route('carriers.index')" :active="request()->routeIs('carriers.*')">
                             Carriers
@@ -79,6 +82,9 @@
             </x-responsive-nav-link>
             <x-responsive-nav-link :href="route('shipments.index')" :active="request()->routeIs('shipments.*')">
                 Shipments
+            </x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('map.index')" :active="request()->routeIs('map.*')">
+                Map
             </x-responsive-nav-link>
             @can('viewAny', \App\Models\Carrier::class)
                 <x-responsive-nav-link :href="route('carriers.index')" :active="request()->routeIs('carriers.*')">

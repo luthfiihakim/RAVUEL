@@ -10,13 +10,14 @@ use App\Models\Scenario;
 use App\Models\Shipment;
 use App\Models\User;
 use App\Services\EtaService;
+use App\Services\MapService;
 use App\Services\ShipmentService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 
 class ShipmentController extends Controller
 {
-    public function __construct(private ShipmentService $shipments, private EtaService $eta)
+    public function __construct(private ShipmentService $shipments, private EtaService $eta, private MapService $maps)
     {
     }
 
@@ -65,6 +66,7 @@ class ShipmentController extends Controller
             'locations' => $canAddTracking ? Location::orderBy('name')->get() : collect(),
             'allowedStatuses' => $shipment->current_status->allowedTransitions(),
             'eta' => $this->eta->explain($shipment),
+            'map' => $this->maps->shipment($shipment),
             'canUpdateEta' => Gate::allows('updateEta', $shipment),
             'canManageExceptions' => Gate::allows('manageExceptions', $shipment),
         ]);

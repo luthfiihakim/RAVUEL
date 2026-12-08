@@ -854,6 +854,87 @@
           }
         }
       ]
+    },
+    {
+      "name": "Map and external data",
+      "item": [
+        {
+          "name": "Shipment map",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/shipments/{{shipment_id}}/map",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "shipments",
+                "{{shipment_id}}",
+                "map"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Shipment weather",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/shipments/{{shipment_id}}/weather",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "shipments",
+                "{{shipment_id}}",
+                "weather"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Geocode (admin)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/geocode",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "geocode"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "Tanjung Priok"
+                }
+              ]
+            }
+          }
+        }
+      ]
     }
   ]
 }

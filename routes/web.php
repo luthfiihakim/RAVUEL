@@ -3,10 +3,13 @@
 use App\Http\Controllers\CarrierController;
 use App\Http\Controllers\EtaController;
 use App\Http\Controllers\ExceptionController;
+use App\Http\Controllers\GeocodeController;
 use App\Http\Controllers\LocationController;
+use App\Http\Controllers\MapController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ScenarioController;
 use App\Http\Controllers\ShipmentController;
+use App\Http\Controllers\ShipmentWeatherController;
 use App\Http\Controllers\TrackingEventController;
 use Illuminate\Support\Facades\Route;
 
@@ -22,6 +25,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+
+    Route::get('map', [MapController::class, 'index'])->name('map.index');
+    Route::get('shipments/{shipment}/weather', ShipmentWeatherController::class)->middleware('throttle:external')->name('shipments.weather');
+    Route::get('locations/geocode', GeocodeController::class)->middleware('throttle:external')->name('locations.geocode');
 
     Route::resource('shipments', ShipmentController::class);
     Route::post('shipments/{shipment}/tracking', [TrackingEventController::class, 'store'])->name('shipments.tracking.store');

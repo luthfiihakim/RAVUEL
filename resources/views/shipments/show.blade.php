@@ -67,6 +67,8 @@
                 </dl>
             </div>
 
+            @include('shipments._map')
+
             @include('shipments._eta')
 
             @include('shipments._exceptions')

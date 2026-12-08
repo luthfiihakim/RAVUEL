@@ -7,7 +7,8 @@ Base URL: `http://127.0.0.1:8000/api`. All requests send `Accept: application/js
 - Success: `{ "data": ... }`. Lists add `links` and `meta` (pagination).
 - Errors always JSON: `{ "message": "..." }`, validation adds `"errors": { "field": ["..."] }`.
 - Status codes: 200, 201 (created), 204 (deleted), 401 (no/invalid token), 403 (role not allowed), 404, 422 (validation or business rule), 429 (rate limit), 500 (no stack trace exposed).
-- Rate limits: 120 requests/min per user on protected routes, 5 requests/min per email+IP on `register` and `login`.
+- Rate limits: 120 requests/min per user on protected routes, 5 requests/min per email+IP on `register` and `login`, 30 requests/min per user on `weather` and `geocode`.
+- External provider failures (timeout, 5xx, bad payload) return `503 { "message": "... is temporarily unavailable." }`. Weather falls back to the last cached reading (`stale: true`) when one exists.
 - Timestamps are ISO 8601 and may be sent with any UTC offset; they are stored in the application timezone.
 
 ## Endpoints
@@ -29,6 +30,9 @@ Base URL: `http://127.0.0.1:8000/api`. All requests send `Accept: application/js
 | GET | /shipments/{id}/exceptions | any (customer: own only) | List exceptions |
 | POST | /shipments/{id}/exceptions | admin, operator | Open exception |
 | PATCH | /exceptions/{id} | admin, operator | Move to INVESTIGATING or RESOLVED (notes required to resolve; a RESOLVED exception is final and returns 403) |
+| GET | /shipments/{id}/map | any (customer: own only) | Origin, destination, tracked path, current position |
+| GET | /shipments/{id}/weather | any (customer: own only) | Current weather at the last tracked position (origin if untracked) |
+| GET | /geocode?q= | admin | Place search (3-100 chars), returns name, region, country, latitude, longitude |
 | GET/POST | /carriers | read: admin, operator; write: admin | Master data |
 | GET/POST | /locations | read: admin, operator; write: admin | Master data |
 | GET | /scenarios | admin, operator | Scenarios A/B/C |
