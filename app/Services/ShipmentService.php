@@ -13,6 +13,8 @@ use Illuminate\Validation\ValidationException;
 
 class ShipmentService
 {
+    private const DATE_FIELDS = ['expected_departure_at', 'expected_arrival_at'];
+
     public function __construct(private TrackingService $tracking, private EtaService $eta)
     {
     }
@@ -20,6 +22,7 @@ class ShipmentService
     public function create(array $data, User $actor): Shipment
     {
         return DB::transaction(function () use ($data, $actor) {
+            $data = $this->normalizeDates($data);
             $items = $data['items'];
             unset($data['items']);
 
@@ -41,12 +44,16 @@ class ShipmentService
     public function update(Shipment $shipment, array $data): Shipment
     {
         return DB::transaction(function () use ($shipment, $data) {
-            $items = $data['items'];
+            $data = $this->normalizeDates($data);
+            $items = $data['items'] ?? null;
             unset($data['items']);
 
             $shipment->update($data);
-            $shipment->items()->delete();
-            $shipment->items()->createMany($items);
+
+            if ($items !== null) {
+                $shipment->items()->delete();
+                $shipment->items()->createMany($items);
+            }
 
             $this->eta->refresh($shipment->load('scenario'));
 
@@ -65,7 +72,7 @@ class ShipmentService
                 ]);
             }
 
-            $new = Carbon::parse($newEta)->startOfSecond();
+            $new = Carbon::parse($newEta)->setTimezone(config('app.timezone'))->startOfSecond();
             $old = $shipment->estimated_arrival_at;
 
             if ($new->lte($shipment->expected_departure_at)) {
@@ -94,6 +101,17 @@ class ShipmentService
 
             return $shipment;
         });
+    }
+
+    private function normalizeDates(array $data): array
+    {
+        foreach (self::DATE_FIELDS as $field) {
+            if (isset($data[$field])) {
+                $data[$field] = Carbon::parse($data[$field])->setTimezone(config('app.timezone'));
+            }
+        }
+
+        return $data;
     }
 
     private function generateNumber(): string

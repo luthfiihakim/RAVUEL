@@ -10,10 +10,13 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
 
 class Shipment extends Model
 {
     use HasFactory, SoftDeletes;
+
+    public const SORTABLE = ['created_at', 'expected_arrival_at', 'shipment_number', 'delay_minutes'];
 
     protected $fillable = [
         'customer_id',
@@ -51,6 +54,46 @@ class Shipment extends Model
         }
 
         return $query->where('customer_id', $user->id);
+    }
+
+    public function scopeApplyFilters(Builder $query, array $filters): Builder
+    {
+        return $query
+            ->when($filters['status'] ?? null, fn (Builder $q, $value) => $q->where('current_status', $value))
+            ->when($filters['carrier_id'] ?? null, fn (Builder $q, $value) => $q->where('carrier_id', $value))
+            ->when($filters['scenario_id'] ?? null, fn (Builder $q, $value) => $q->where('scenario_id', $value))
+            ->when($filters['origin_location_id'] ?? null, fn (Builder $q, $value) => $q->where('origin_location_id', $value))
+            ->when($filters['destination_location_id'] ?? null, fn (Builder $q, $value) => $q->where('destination_location_id', $value))
+            ->when(
+                array_key_exists('is_delayed', $filters) && $filters['is_delayed'] !== null,
+                fn (Builder $q) => $q->where('is_delayed', (bool) $filters['is_delayed'])
+            )
+            ->when(
+                $filters['search'] ?? null,
+                fn (Builder $q, $value) => $q->where('shipment_number', 'like', '%'.addcslashes($value, '%_\\').'%')
+            )
+            ->when(
+                $filters['date_from'] ?? null,
+                fn (Builder $q, $value) => $q->where('expected_arrival_at', '>=', Carbon::parse($value)->startOfDay())
+            )
+            ->when(
+                $filters['date_to'] ?? null,
+                fn (Builder $q, $value) => $q->where('expected_arrival_at', '<=', Carbon::parse($value)->endOfDay())
+            );
+    }
+
+    public function scopeApplySort(Builder $query, ?string $sort): Builder
+    {
+        $sort = $sort ?: '-created_at';
+        $column = ltrim($sort, '-');
+
+        if (! in_array($column, self::SORTABLE, true)) {
+            $column = 'created_at';
+        }
+
+        return $query
+            ->orderBy($column, str_starts_with($sort, '-') ? 'desc' : 'asc')
+            ->orderByDesc('id');
     }
 
     public function customer(): BelongsTo

@@ -7,6 +7,7 @@ use App\Enums\ShipmentStatus;
 use App\Models\Scenario;
 use App\Models\Shipment;
 use Carbon\CarbonInterface;
+use Illuminate\Support\Facades\DB;
 
 class EtaService
 {
@@ -72,6 +73,15 @@ class EtaService
             });
 
         return $count;
+    }
+
+    public function updateScenario(Scenario $scenario, array $data): int
+    {
+        return DB::transaction(function () use ($scenario, $data) {
+            $scenario->update($data);
+
+            return $this->refreshScenario($scenario);
+        });
     }
 
     public function explain(Shipment $shipment): array

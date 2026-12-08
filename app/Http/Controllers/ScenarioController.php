@@ -7,7 +7,6 @@ use App\Enums\ScenarioKpi;
 use App\Http\Requests\ScenarioRequest;
 use App\Models\Scenario;
 use App\Services\EtaService;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 
 class ScenarioController extends Controller
@@ -38,11 +37,7 @@ class ScenarioController extends Controller
 
     public function update(ScenarioRequest $request, Scenario $scenario)
     {
-        $reevaluated = DB::transaction(function () use ($request, $scenario) {
-            $scenario->update($request->validated());
-
-            return $this->eta->refreshScenario($scenario);
-        });
+        $reevaluated = $this->eta->updateScenario($scenario, $request->validated());
 
         return redirect()
             ->route('scenarios.index')

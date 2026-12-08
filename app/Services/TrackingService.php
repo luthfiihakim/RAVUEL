@@ -62,7 +62,7 @@ class TrackingService
                 throw ValidationException::withMessages(['event_type' => 'Unsupported event type.']);
             }
 
-            $occurredAt = Carbon::parse($data['occurred_at'])->startOfSecond();
+            $occurredAt = Carbon::parse($data['occurred_at'])->setTimezone(config('app.timezone'))->startOfSecond();
 
             $this->assertOpen($shipment);
             $this->assertChronology($shipment, $occurredAt);
