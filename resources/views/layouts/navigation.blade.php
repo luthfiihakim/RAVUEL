@@ -29,10 +29,24 @@
                             Scenarios
                         </x-nav-link>
                     @endcan
+                    @can('viewAny', \App\Models\AuditLog::class)
+                        <x-nav-link :href="route('audit.index')" :active="request()->routeIs('audit.*')">
+                            Audit log
+                        </x-nav-link>
+                    @endcan
                 </div>
             </div>
 
             <div class="hidden sm:flex sm:items-center sm:ms-6">
+                <a href="{{ route('notifications.index') }}" class="relative me-4 text-gray-500 hover:text-gray-700" aria-label="Notifications">
+                    <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" />
+                    </svg>
+                    @php($unread = Auth::user()->unreadNotifications()->count())
+                    @if ($unread > 0)
+                        <span class="absolute -top-1 -end-2 rounded-full bg-red-600 px-1.5 text-xs font-semibold text-white">{{ $unread > 99 ? '99+' : $unread }}</span>
+                    @endif
+                </a>
                 <x-dropdown align="right" width="48">
                     <x-slot name="trigger">
                         <button class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-gray-500 bg-white hover:text-gray-700 focus:outline-none transition ease-in-out duration-150">
@@ -97,6 +111,14 @@
                     Scenarios
                 </x-responsive-nav-link>
             @endcan
+            @can('viewAny', \App\Models\AuditLog::class)
+                <x-responsive-nav-link :href="route('audit.index')" :active="request()->routeIs('audit.*')">
+                    Audit log
+                </x-responsive-nav-link>
+            @endcan
+            <x-responsive-nav-link :href="route('notifications.index')" :active="request()->routeIs('notifications.*')">
+                Notifications
+            </x-responsive-nav-link>
         </div>
 
         <div class="pt-4 pb-1 border-t border-gray-200">

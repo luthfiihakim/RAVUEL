@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\ExceptionController;
 use App\Http\Controllers\Api\GeocodeController;
 use App\Http\Controllers\Api\LocationController;
 use App\Http\Controllers\Api\MapController;
+use App\Http\Controllers\Api\NotificationController;
 use App\Http\Controllers\Api\ScenarioController;
 use App\Http\Controllers\Api\ShipmentController;
 use App\Http\Controllers\Api\TrackingController;
@@ -33,6 +34,10 @@ Route::name('api.')->group(function () {
         Route::get('shipments/{shipment}/map', [MapController::class, 'map'])->name('shipments.map');
         Route::get('shipments/{shipment}/weather', [MapController::class, 'weather'])->middleware('throttle:external')->name('shipments.weather');
         Route::get('geocode', GeocodeController::class)->middleware('throttle:external')->name('geocode');
+
+        Route::get('notifications', [NotificationController::class, 'index'])->name('notifications.index');
+        Route::post('notifications/read-all', [NotificationController::class, 'readAll'])->name('notifications.readAll');
+        Route::post('notifications/{notification}/read', [NotificationController::class, 'read'])->name('notifications.read');
 
         Route::get('carriers', [CarrierController::class, 'index'])->name('carriers.index');
         Route::post('carriers', [CarrierController::class, 'store'])->name('carriers.store');

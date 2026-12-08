@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\ShipmentStatus;
 use App\Enums\UserRole;
+use App\Http\Requests\ShipmentFilterRequest;
 use App\Http\Requests\ShipmentRequest;
 use App\Models\Carrier;
 use App\Models\Location;
@@ -21,17 +23,30 @@ class ShipmentController extends Controller
     {
     }
 
-    public function index(Request $request)
+    public function index(ShipmentFilterRequest $request)
     {
         Gate::authorize('viewAny', Shipment::class);
+
+        $filters = $request->safe()->only([
+            'status', 'carrier_id', 'scenario_id', 'is_delayed', 'search', 'date_from', 'date_to',
+        ]);
 
         $shipments = Shipment::query()
             ->visibleTo($request->user())
             ->with(['customer', 'carrier', 'origin', 'destination', 'scenario'])
-            ->latest()
-            ->paginate(10);
+            ->applyFilters($filters)
+            ->applySort($request->validated('sort'))
+            ->paginate((int) ($request->validated('per_page') ?: 10))
+            ->withQueryString();
 
-        return view('shipments.index', compact('shipments'));
+        return view('shipments.index', [
+            'shipments' => $shipments,
+            'filters' => $request->validated(),
+            'hasFilters' => collect($filters)->contains(fn ($value) => $value !== null && $value !== ''),
+            'carriers' => Carrier::orderBy('name')->get(['id', 'name']),
+            'scenarios' => Scenario::orderBy('code')->get(['id', 'code', 'name']),
+            'statuses' => ShipmentStatus::cases(),
+        ]);
     }
 
     public function create()

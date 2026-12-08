@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\Auditable;
 use App\Enums\Severity;
 use App\Enums\ShipmentStatus;
 use Illuminate\Database\Eloquent\Builder;
@@ -14,7 +15,7 @@ use Illuminate\Support\Carbon;
 
 class Shipment extends Model
 {
-    use HasFactory, SoftDeletes;
+    use Auditable, HasFactory, SoftDeletes;
 
     public const SORTABLE = ['created_at', 'expected_arrival_at', 'shipment_number', 'delay_minutes'];
 
@@ -68,10 +69,17 @@ class Shipment extends Model
                 array_key_exists('is_delayed', $filters) && $filters['is_delayed'] !== null,
                 fn (Builder $q) => $q->where('is_delayed', (bool) $filters['is_delayed'])
             )
-            ->when(
-                $filters['search'] ?? null,
-                fn (Builder $q, $value) => $q->where('shipment_number', 'like', '%'.addcslashes($value, '%_\\').'%')
-            )
+            ->when($filters['search'] ?? null, function (Builder $q, $value) {
+                $like = '%'.addcslashes($value, '%_\\').'%';
+
+                $q->where(function (Builder $inner) use ($like) {
+                    $inner->where('shipment_number', 'like', $like)
+                        ->orWhere('cargo_type', 'like', $like)
+                        ->orWhereHas('customer', fn (Builder $customer) => $customer
+                            ->where('name', 'like', $like)
+                            ->orWhere('company_name', 'like', $like));
+                });
+            })
             ->when(
                 $filters['date_from'] ?? null,
                 fn (Builder $q, $value) => $q->where('expected_arrival_at', '>=', Carbon::parse($value)->startOfDay())

@@ -6,6 +6,7 @@ use App\Enums\UserRole;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\UserResource;
 use App\Models\User;
+use App\Support\AuditLogger;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -47,8 +48,12 @@ class AuthController extends Controller
         $user = User::where('email', $credentials['email'])->first();
 
         if (! $user || ! Hash::check($credentials['password'], $user->password)) {
+            AuditLogger::event('auth.failed', $user?->id, ['email' => $credentials['email'], 'channel' => 'api']);
+
             return response()->json(['message' => 'Invalid credentials.'], 401);
         }
+
+        AuditLogger::event('auth.login', $user->id, ['email' => $user->email, 'channel' => 'api']);
 
         return $this->tokenResponse($user, $credentials['device_name'] ?? 'api', 200);
     }

@@ -53,6 +53,8 @@ class ExceptionService
             $exception->reported_by = $actor->id;
             $exception->save();
 
+            app(AlertService::class)->exceptionOpened($exception->setRelation('shipment', $shipment));
+
             return $exception;
         });
     }
@@ -94,6 +96,10 @@ class ExceptionService
                 $actor,
                 true
             );
+
+            if ($next === ExceptionStatus::Resolved) {
+                app(AlertService::class)->exceptionResolved($exception->setRelation('shipment', $shipment));
+            }
 
             return $exception;
         });

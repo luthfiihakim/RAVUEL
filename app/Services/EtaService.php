@@ -50,12 +50,17 @@ class EtaService
     public function refresh(Shipment $shipment): Shipment
     {
         $result = $this->evaluate($shipment);
+        $previousRank = $shipment->delay_severity?->rank() ?? 0;
 
         $shipment->forceFill([
             'is_delayed' => $result['is_delayed'],
             'delay_minutes' => $result['delay_minutes'],
             'delay_severity' => $result['severity'],
         ])->save();
+
+        if ($result['severity'] !== null && $result['severity']->rank() > $previousRank) {
+            app(AlertService::class)->delayed($shipment, $result['severity']);
+        }
 
         return $shipment;
     }

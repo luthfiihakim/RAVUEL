@@ -102,6 +102,8 @@ class TrackingService
             if ($attributes['status_after']->isTerminal()) {
                 $this->eta->refresh($shipment);
             }
+
+            app(AlertService::class)->statusChanged($shipment, $attributes['status_after']);
         }
 
         return $event;

@@ -30,6 +30,9 @@ Base URL: `http://127.0.0.1:8000/api`. All requests send `Accept: application/js
 | GET | /shipments/{id}/exceptions | any (customer: own only) | List exceptions |
 | POST | /shipments/{id}/exceptions | admin, operator | Open exception |
 | PATCH | /exceptions/{id} | admin, operator | Move to INVESTIGATING or RESOLVED (notes required to resolve; a RESOLVED exception is final and returns 403) |
+| GET | /notifications | any | Own notifications (`?unread=1`, `per_page`), unread count in `meta_unread` |
+| POST | /notifications/{id}/read | any | Mark one of your notifications as read |
+| POST | /notifications/read-all | any | Mark all as read |
 | GET | /shipments/{id}/map | any (customer: own only) | Origin, destination, tracked path, current position |
 | GET | /shipments/{id}/weather | any (customer: own only) | Current weather at the last tracked position (origin if untracked) |
 | GET | /geocode?q= | admin | Place search (3-100 chars), returns name, region, country, latitude, longitude |
@@ -40,7 +43,7 @@ Base URL: `http://127.0.0.1:8000/api`. All requests send `Accept: application/js
 
 ## Shipment list query parameters
 
-`status`, `carrier_id`, `scenario_id`, `origin_location_id`, `destination_location_id`, `is_delayed` (1/0), `search` (shipment number), `date_from`, `date_to` (expected arrival), `sort` (`created_at`, `expected_arrival_at`, `shipment_number`, `delay_minutes`; prefix `-` for descending, default `-created_at`), `per_page` (1-100, default 15), `page`.
+`status`, `carrier_id`, `scenario_id`, `origin_location_id`, `destination_location_id`, `is_delayed` (1/0), `search` (shipment number, cargo type, customer name or company), `date_from`, `date_to` (expected arrival), `sort` (`created_at`, `expected_arrival_at`, `shipment_number`, `delay_minutes`; prefix `-` for descending, default `-created_at`), `per_page` (1-100, default 15), `page`.
 
 ## Business rules enforced by the API
 

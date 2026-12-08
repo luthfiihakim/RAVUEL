@@ -35,7 +35,7 @@ class ShipmentController extends Controller
             ->with(['customer', 'carrier', 'scenario', 'origin', 'destination'])
             ->applyFilters($filters)
             ->applySort($request->validated('sort'))
-            ->paginate((int) $request->validated('per_page', 15))
+            ->paginate((int) ($request->validated('per_page') ?: 15))
             ->withQueryString();
 
         return ShipmentResource::collection($shipments);
