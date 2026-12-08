@@ -1,17 +1,18 @@
-<div class="bg-white shadow-sm sm:rounded-lg p-6">
+<div class="bg-white shadow-sm ring-1 ring-gray-200 rounded-xl p-6">
     <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
         <h3 class="font-semibold text-gray-800">Route map</h3>
-        <div class="flex flex-wrap items-center gap-4 text-xs text-gray-500">
-            <span class="inline-flex items-center gap-1"><span class="inline-block rounded-full" style="height: 0.75rem; width: 0.75rem; background: #16a34a"></span>Origin</span>
-            <span class="inline-flex items-center gap-1"><span class="inline-block rounded-full" style="height: 0.75rem; width: 0.75rem; background: #dc2626"></span>Destination</span>
-            <span class="inline-flex items-center gap-1"><span class="inline-block rounded-full" style="height: 0.75rem; width: 0.75rem; background: #4f46e5"></span>Current position</span>
-            <span class="inline-flex items-center gap-1"><span class="inline-block" style="width: 1.25rem; border-top: 2px dashed #9ca3af"></span>Planned route</span>
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-gray-600">
+            <span class="inline-flex items-center gap-1.5"><span style="display: inline-block; height: 0.8rem; width: 0.8rem; background: #009E73; border: 2px solid #fff; box-shadow: 0 0 0 1px #46566D; border-radius: 9999px;"></span>Origin</span>
+            <span class="inline-flex items-center gap-1.5"><span style="display: inline-block; height: 0.8rem; width: 0.8rem; background: #CC79A7; border: 2px solid #fff; box-shadow: 0 0 0 1px #46566D; transform: rotate(45deg); border-radius: 2px;"></span>Destination</span>
+            <span class="inline-flex items-center gap-1.5"><span style="display: inline-block; height: 0.8rem; width: 0.8rem; background: #0A64A8; border: 2px solid #fff; box-shadow: 0 0 0 1px #46566D; border-radius: 9999px;"></span>Current position</span>
+            <span class="inline-flex items-center gap-1.5"><span class="inline-block" style="width: 1.25rem; border-top: 3px dashed #5B6B82"></span>Planned route</span>
+            <span class="inline-flex items-center gap-1.5"><span class="inline-block" style="width: 1.25rem; border-top: 3px solid #0A64A8"></span>Travelled path</span>
         </div>
     </div>
 
-    <div id="shipment-map" class="w-full rounded-md" style="height: 24rem; z-index: 0"></div>
+    <div id="shipment-map" class="w-full rounded-lg ring-1 ring-gray-200" style="height: 24rem; z-index: 0"></div>
 
-    <div id="weather-panel" data-url="{{ route('shipments.weather', $shipment) }}" class="mt-4 rounded-md bg-gray-50 px-4 py-3 text-sm text-gray-600">
+    <div id="weather-panel" data-url="{{ route('shipments.weather', $shipment) }}" class="mt-4 rounded-lg bg-gray-50 px-4 py-3 text-sm text-gray-700">
         Loading weather…
     </div>
 </div>
@@ -41,11 +42,28 @@
             attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         }).addTo(map);
 
+        const pin = function (shape, color, size) {
+            const shapes = {
+                circle: 'border-radius: 50%;',
+                diamond: 'transform: rotate(45deg); border-radius: 2px;',
+                ring: 'border-radius: 50%; background: #fff; border: 3px solid ' + color + ';'
+            };
+            const css = 'display: block; box-sizing: border-box; width: ' + size + 'px; height: ' + size + 'px; background: ' + color
+                + '; border: 2px solid #fff; box-shadow: 0 0 0 1px #46566D; ' + shapes[shape];
+            return L.divIcon({
+                className: '',
+                html: '<span style="' + css + '"></span>',
+                iconSize: [size, size],
+                iconAnchor: [size / 2, size / 2],
+                popupAnchor: [0, -size / 2]
+            });
+        };
+
         const bounds = [];
-        const add = function (point, color, radius, title, lines) {
+        const add = function (point, icon, title, lines) {
             const latlng = [point.latitude, point.longitude];
             bounds.push(latlng);
-            L.circleMarker(latlng, { radius: radius, color: color, fillColor: color, fillOpacity: 0.9, weight: 2 })
+            L.marker(latlng, { icon: icon, title: title, keyboard: true })
                 .addTo(map)
                 .bindPopup(popup(title, lines));
         };
@@ -53,21 +71,21 @@
         L.polyline([
             [data.origin.latitude, data.origin.longitude],
             [data.destination.latitude, data.destination.longitude]
-        ], { color: '#9ca3af', weight: 3, dashArray: '6 8' }).addTo(map);
+        ], { color: '#5B6B82', weight: 3, dashArray: '6 8' }).addTo(map);
 
         if (data.path.length > 1) {
-            L.polyline(data.path.map(function (p) { return [p.latitude, p.longitude]; }), { color: '#4f46e5', weight: 3 }).addTo(map);
+            L.polyline(data.path.map(function (p) { return [p.latitude, p.longitude]; }), { color: '#0A64A8', weight: 4 }).addTo(map);
         }
 
         data.path.forEach(function (p) {
-            add(p, '#818cf8', 4, p.label, [new Date(p.occurred_at).toLocaleString(), p.description]);
+            add(p, pin('circle', '#78B3E8', 10), p.label, [new Date(p.occurred_at).toLocaleString(), p.description]);
         });
 
-        add(data.origin, '#16a34a', 8, 'Origin: ' + data.origin.name, [data.origin.city + ', ' + data.origin.country]);
-        add(data.destination, '#dc2626', 8, 'Destination: ' + data.destination.name, [data.destination.city + ', ' + data.destination.country]);
+        add(data.origin, pin('circle', '#009E73', 18), 'Origin: ' + data.origin.name, [data.origin.city + ', ' + data.origin.country]);
+        add(data.destination, pin('diamond', '#CC79A7', 16), 'Destination: ' + data.destination.name, [data.destination.city + ', ' + data.destination.country]);
 
         if (data.current) {
-            add(data.current, '#4f46e5', 10, 'Current position', [data.current.label, new Date(data.current.occurred_at).toLocaleString()]);
+            add(data.current, pin('circle', '#0A64A8', 22), 'Current position', [data.current.label, new Date(data.current.occurred_at).toLocaleString()]);
         }
 
         map.fitBounds(bounds, { padding: [30, 30], maxZoom: 8 });
@@ -75,7 +93,7 @@
         const panel = document.getElementById('weather-panel');
         const show = function (text, tone) {
             panel.textContent = text;
-            panel.className = 'mt-4 rounded-md px-4 py-3 text-sm ' + (tone === 'warning' ? 'bg-amber-50 text-amber-800' : 'bg-gray-50 text-gray-600');
+            panel.className = 'mt-4 rounded-lg px-4 py-3 text-sm ' + (tone === 'warning' ? 'bg-amber-50 text-amber-800 ring-1 ring-amber-200' : 'bg-gray-50 text-gray-700');
         };
 
         fetch(panel.dataset.url, { headers: { 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest' }, credentials: 'same-origin' })

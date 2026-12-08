@@ -2,7 +2,7 @@
     $fromTracking = old('_form') === 'tracking';
 @endphp
 
-<div class="bg-white shadow-sm sm:rounded-lg p-6">
+<div class="bg-white shadow-sm ring-1 ring-gray-200 rounded-xl p-6">
     <h3 class="font-semibold text-gray-800">Add tracking event</h3>
 
     <form method="POST" action="{{ route('shipments.tracking.store', $shipment) }}" class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -11,7 +11,7 @@
 
         <div>
             <x-input-label for="event_type" value="Event type" />
-            <select id="event_type" name="event_type" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+            <select id="event_type" name="event_type" class="mt-1 block w-full border-gray-300 rounded-lg shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
                 <option value="STATUS_CHANGE" @selected(($fromTracking ? old('event_type') : 'STATUS_CHANGE') === 'STATUS_CHANGE')>Status change</option>
                 <option value="CHECKPOINT" @selected(($fromTracking && old('event_type') === 'CHECKPOINT'))>Checkpoint (position update)</option>
             </select>
@@ -20,7 +20,7 @@
 
         <div id="status-wrapper">
             <x-input-label for="status" value="New status" />
-            <select id="status" name="status" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+            <select id="status" name="status" class="mt-1 block w-full border-gray-300 rounded-lg shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
                 @foreach ($allowedStatuses as $status)
                     <option value="{{ $status->value }}" @selected(($fromTracking && old('status') === $status->value))>{{ $status->label() }}</option>
                 @endforeach
@@ -36,7 +36,7 @@
 
         <div>
             <x-input-label for="location_id" value="Known location (optional)" />
-            <select id="location_id" name="location_id" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+            <select id="location_id" name="location_id" class="mt-1 block w-full border-gray-300 rounded-lg shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
                 <option value="">None</option>
                 @foreach ($locations as $location)
                     <option value="{{ $location->id }}" @selected(($fromTracking && (string) old('location_id') === (string) $location->id))>{{ $location->code }} · {{ $location->name }}</option>
@@ -66,7 +66,7 @@
 
         <div class="sm:col-span-2">
             <x-input-label for="description" value="Description" />
-            <textarea id="description" name="description" rows="2" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:border-indigo-500 focus:ring-indigo-500">{{ $fromTracking ? old('description') : '' }}</textarea>
+            <textarea id="description" name="description" rows="2" class="mt-1 block w-full border-gray-300 rounded-lg shadow-sm focus:border-indigo-500 focus:ring-indigo-500">{{ $fromTracking ? old('description') : '' }}</textarea>
             <x-input-error :messages="$errors->get('description')" class="mt-2" />
         </div>
 

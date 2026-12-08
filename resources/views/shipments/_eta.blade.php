@@ -1,4 +1,4 @@
-<div id="eta" class="bg-white shadow-sm sm:rounded-lg p-6">
+<div id="eta" class="bg-white shadow-sm ring-1 ring-gray-200 rounded-xl p-6">
     <div class="flex items-center justify-between">
         <h3 class="font-semibold text-gray-800">ETA &amp; delay</h3>
         @if ($eta['cancelled'])

@@ -1,4 +1,4 @@
-<div id="exceptions" class="bg-white shadow-sm sm:rounded-lg p-6">
+<div id="exceptions" class="bg-white shadow-sm ring-1 ring-gray-200 rounded-xl p-6">
     <h3 class="font-semibold text-gray-800">Exceptions</h3>
 
     <div class="mt-4 space-y-4">
@@ -20,7 +20,7 @@
                 </div>
 
                 <p class="mt-2 text-sm text-gray-700">{{ $exception->description }}</p>
-                <p class="mt-1 text-xs text-gray-400">Reported by {{ $exception->reporter->name }}</p>
+                <p class="mt-1 text-xs text-gray-500">Reported by {{ $exception->reporter->name }}</p>
 
                 @if ($exception->resolved_at)
                     <p class="mt-2 text-sm text-gray-700">
@@ -36,7 +36,7 @@
 
                         <div>
                             <label class="block text-xs font-medium text-gray-600">Change status</label>
-                            <select name="status" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm text-sm">
+                            <select name="status" class="mt-1 block w-full border-gray-300 rounded-lg shadow-sm text-sm">
                                 @foreach ($exception->status->allowedTransitions() as $next)
                                     <option value="{{ $next->value }}">{{ $next->label() }}</option>
                                 @endforeach
@@ -45,7 +45,7 @@
 
                         <div class="sm:col-span-2">
                             <label class="block text-xs font-medium text-gray-600">Resolution notes (required when resolving)</label>
-                            <input name="resolution_notes" type="text" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm text-sm">
+                            <input name="resolution_notes" type="text" class="mt-1 block w-full border-gray-300 rounded-lg shadow-sm text-sm">
                         </div>
 
                         <div class="flex items-end">
@@ -77,7 +77,7 @@
 
             <div>
                 <x-input-label for="exception_type" value="Exception type" />
-                <select id="exception_type" name="type" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                <select id="exception_type" name="type" class="mt-1 block w-full border-gray-300 rounded-lg shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
                     @foreach (\App\Enums\ExceptionType::cases() as $type)
                         <option value="{{ $type->value }}" @selected($fromException && old('type') === $type->value)>{{ $type->label() }}</option>
                     @endforeach
@@ -87,7 +87,7 @@
 
             <div>
                 <x-input-label for="exception_severity" value="Severity" />
-                <select id="exception_severity" name="severity" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                <select id="exception_severity" name="severity" class="mt-1 block w-full border-gray-300 rounded-lg shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
                     @foreach (\App\Enums\Severity::cases() as $severity)
                         <option value="{{ $severity->value }}" @selected($fromException && old('severity') === $severity->value)>{{ $severity->label() }}</option>
                     @endforeach
@@ -97,7 +97,7 @@
 
             <div class="sm:col-span-3">
                 <x-input-label for="exception_description" value="Description" />
-                <textarea id="exception_description" name="description" rows="2" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:border-indigo-500 focus:ring-indigo-500" required>{{ $fromException ? old('description') : '' }}</textarea>
+                <textarea id="exception_description" name="description" rows="2" class="mt-1 block w-full border-gray-300 rounded-lg shadow-sm focus:border-indigo-500 focus:ring-indigo-500" required>{{ $fromException ? old('description') : '' }}</textarea>
                 <x-input-error :messages="$exceptionErrors->get('description')" class="mt-2" />
             </div>
 

@@ -1,11 +1,11 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">Edit scenario {{ $scenario->code }}</h2>
+        <h2 class="font-bold text-2xl text-gray-900 leading-tight">Edit scenario {{ $scenario->code }}</h2>
     </x-slot>
 
     <div class="py-8">
         <div class="max-w-2xl mx-auto sm:px-6 lg:px-8">
-            <form method="POST" action="{{ route('scenarios.update', $scenario) }}" class="bg-white shadow-sm sm:rounded-lg p-6 space-y-4">
+            <form method="POST" action="{{ route('scenarios.update', $scenario) }}" class="bg-white shadow-sm ring-1 ring-gray-200 rounded-xl p-6 space-y-4">
                 @csrf
                 @method('PUT')
 
@@ -30,7 +30,7 @@
 
                 <div>
                     <x-input-label for="primary_exception_type" value="Main exception" />
-                    <select id="primary_exception_type" name="primary_exception_type" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                    <select id="primary_exception_type" name="primary_exception_type" class="mt-1 block w-full border-gray-300 rounded-lg shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
                         @foreach ($exceptionTypes as $type)
                             <option value="{{ $type->value }}" @selected(old('primary_exception_type', $scenario->primary_exception_type->value) === $type->value)>{{ $type->label() }}</option>
                         @endforeach
@@ -40,7 +40,7 @@
 
                 <div>
                     <x-input-label for="kpi" value="KPI" />
-                    <select id="kpi" name="kpi" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                    <select id="kpi" name="kpi" class="mt-1 block w-full border-gray-300 rounded-lg shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
                         @foreach ($kpis as $kpi)
                             <option value="{{ $kpi->value }}" @selected(old('kpi', $scenario->kpi->value) === $kpi->value)>{{ $kpi->label() }}</option>
                         @endforeach

@@ -15,12 +15,12 @@ use Illuminate\Support\Carbon;
 class DashboardService
 {
     private const STATUS_COLORS = [
-        'CREATED' => '#9ca3af',
-        'BOOKED' => '#60a5fa',
-        'PICKED_UP' => '#a78bfa',
-        'IN_TRANSIT' => '#4f46e5',
-        'DELIVERED' => '#16a34a',
-        'CANCELLED' => '#ef4444',
+        'CREATED' => '#C3CDDA',
+        'BOOKED' => '#56B4E9',
+        'PICKED_UP' => '#CC79A7',
+        'IN_TRANSIT' => '#0A64A8',
+        'DELIVERED' => '#009E73',
+        'CANCELLED' => '#46566D',
     ];
 
     public function summary(User $user): array
@@ -82,7 +82,7 @@ class DashboardService
                 COUNT(*) AS total,
                 SUM(CASE WHEN current_status = 'DELIVERED' THEN 1 ELSE 0 END) AS delivered,
                 SUM(CASE WHEN current_status = 'DELIVERED' AND is_delayed = 0 THEN 1 ELSE 0 END) AS delivered_on_time,
-                SUM(CASE WHEN is_delayed = 1 THEN 1 ELSE 0 END) AS delayed,
+                SUM(CASE WHEN is_delayed = 1 THEN 1 ELSE 0 END) AS delayed_count,
                 AVG(CASE WHEN is_delayed = 1 THEN delay_minutes END) AS avg_delay"
             )
             ->groupBy('scenario_id')
@@ -111,7 +111,7 @@ class DashboardService
                 'kpi_label' => $scenario->kpi->label(),
                 'total' => (int) ($row->total ?? 0),
                 'delivered' => $delivered,
-                'delayed' => (int) ($row->delayed ?? 0),
+                'delayed' => (int) ($row->delayed_count ?? 0),
                 'on_time_rate' => $delivered > 0 ? round(((int) $row->delivered_on_time) / $delivered * 100, 1) : null,
                 'avg_delay_minutes' => $avgDelay,
                 'avg_delay_human' => $avgDelay === null ? null : $this->human($avgDelay),

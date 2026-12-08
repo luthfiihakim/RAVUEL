@@ -1,15 +1,15 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">Audit log</h2>
+        <h2 class="font-bold text-2xl text-gray-900 leading-tight">Audit log</h2>
     </x-slot>
 
     <div class="py-8">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-4">
-            <form method="GET" action="{{ route('audit.index') }}" class="bg-white shadow-sm sm:rounded-lg p-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+            <form method="GET" action="{{ route('audit.index') }}" class="bg-white shadow-sm ring-1 ring-gray-200 rounded-xl p-4">
                 <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
                     <div>
-                        <label for="entity" class="block text-xs font-semibold uppercase text-gray-500">Entity</label>
-                        <select id="entity" name="entity" class="mt-1 block w-full rounded-md border-gray-300 text-sm shadow-sm">
+                        <label for="entity" class="block text-xs font-semibold uppercase tracking-wide text-gray-600">Entity</label>
+                        <select id="entity" name="entity" class="mt-1 block w-full rounded-lg border-gray-300 text-sm shadow-sm">
                             <option value="">All</option>
                             @foreach (['shipment' => 'Shipment', 'carrier' => 'Carrier', 'location' => 'Location', 'scenario' => 'Scenario', 'exception' => 'Exception', 'auth' => 'Sign-in'] as $value => $label)
                                 <option value="{{ $value }}" @selected(($filters['entity'] ?? '') === $value)>{{ $label }}</option>
@@ -17,8 +17,8 @@
                         </select>
                     </div>
                     <div>
-                        <label for="action" class="block text-xs font-semibold uppercase text-gray-500">Action</label>
-                        <select id="action" name="action" class="mt-1 block w-full rounded-md border-gray-300 text-sm shadow-sm">
+                        <label for="action" class="block text-xs font-semibold uppercase tracking-wide text-gray-600">Action</label>
+                        <select id="action" name="action" class="mt-1 block w-full rounded-lg border-gray-300 text-sm shadow-sm">
                             <option value="">All</option>
                             @foreach ($actions as $action)
                                 <option value="{{ $action }}" @selected(($filters['action'] ?? '') === $action)>{{ $action }}</option>
@@ -26,30 +26,30 @@
                         </select>
                     </div>
                     <div>
-                        <label for="user_id" class="block text-xs font-semibold uppercase text-gray-500">User ID</label>
-                        <input id="user_id" name="user_id" type="number" min="1" value="{{ $filters['user_id'] ?? '' }}" class="mt-1 block w-full rounded-md border-gray-300 text-sm shadow-sm">
+                        <label for="user_id" class="block text-xs font-semibold uppercase tracking-wide text-gray-600">User ID</label>
+                        <input id="user_id" name="user_id" type="number" min="1" value="{{ $filters['user_id'] ?? '' }}" class="mt-1 block w-full rounded-lg border-gray-300 text-sm shadow-sm">
                     </div>
                     <div>
-                        <label for="date_from" class="block text-xs font-semibold uppercase text-gray-500">From</label>
-                        <input id="date_from" name="date_from" type="date" value="{{ $filters['date_from'] ?? '' }}" class="mt-1 block w-full rounded-md border-gray-300 text-sm shadow-sm">
+                        <label for="date_from" class="block text-xs font-semibold uppercase tracking-wide text-gray-600">From</label>
+                        <input id="date_from" name="date_from" type="date" value="{{ $filters['date_from'] ?? '' }}" class="mt-1 block w-full rounded-lg border-gray-300 text-sm shadow-sm">
                     </div>
                     <div>
-                        <label for="date_to" class="block text-xs font-semibold uppercase text-gray-500">To</label>
-                        <input id="date_to" name="date_to" type="date" value="{{ $filters['date_to'] ?? '' }}" class="mt-1 block w-full rounded-md border-gray-300 text-sm shadow-sm">
+                        <label for="date_to" class="block text-xs font-semibold uppercase tracking-wide text-gray-600">To</label>
+                        <input id="date_to" name="date_to" type="date" value="{{ $filters['date_to'] ?? '' }}" class="mt-1 block w-full rounded-lg border-gray-300 text-sm shadow-sm">
                     </div>
                 </div>
                 @if ($errors->any())
                     <ul class="mt-3 text-sm text-red-600">@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul>
                 @endif
                 <div class="mt-4 flex items-center gap-3">
-                    <button type="submit" class="inline-flex items-center px-4 py-2 bg-gray-800 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-gray-700">Apply</button>
+                    <button type="submit" class="inline-flex items-center px-4 py-2 bg-indigo-600 border border-transparent rounded-lg font-semibold text-sm text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 transition">Apply</button>
                     <a href="{{ route('audit.index') }}" class="text-sm text-gray-600 hover:underline">Reset</a>
                 </div>
             </form>
 
-            <div class="bg-white shadow-sm sm:rounded-lg overflow-x-auto">
+            <div class="bg-white shadow-sm ring-1 ring-gray-200 rounded-xl overflow-x-auto">
                 <table class="min-w-full divide-y divide-gray-200 text-sm">
-                    <thead class="bg-gray-50 text-left text-xs font-semibold uppercase text-gray-500">
+                    <thead class="bg-gray-50 text-left text-xs font-semibold uppercase tracking-wide text-gray-600">
                         <tr>
                             <th class="px-4 py-3">Time</th>
                             <th class="px-4 py-3">User</th>
