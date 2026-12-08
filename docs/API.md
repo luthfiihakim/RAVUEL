@@ -28,7 +28,7 @@ Base URL: `http://127.0.0.1:8000/api`. All requests send `Accept: application/js
 | PATCH | /shipments/{id}/eta | admin, operator | Update ETA with reason, recomputes delay |
 | GET | /shipments/{id}/exceptions | any (customer: own only) | List exceptions |
 | POST | /shipments/{id}/exceptions | admin, operator | Open exception |
-| PATCH | /exceptions/{id} | admin, operator | Move to INVESTIGATING or RESOLVED (notes required to resolve) |
+| PATCH | /exceptions/{id} | admin, operator | Move to INVESTIGATING or RESOLVED (notes required to resolve; a RESOLVED exception is final and returns 403) |
 | GET/POST | /carriers | read: admin, operator; write: admin | Master data |
 | GET/POST | /locations | read: admin, operator; write: admin | Master data |
 | GET | /scenarios | admin, operator | Scenarios A/B/C |

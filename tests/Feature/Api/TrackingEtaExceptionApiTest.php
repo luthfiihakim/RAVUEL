@@ -92,7 +92,7 @@ class TrackingEtaExceptionApiTest extends TestCase
         $this->patchJson("/api/exceptions/{$id}", ['status' => 'RESOLVED'])->assertStatus(422);
         $this->patchJson("/api/exceptions/{$id}", ['status' => 'RESOLVED', 'resolution_notes' => 'Cleared.'])
             ->assertOk()->assertJsonPath('data.status', 'RESOLVED');
-        $this->patchJson("/api/exceptions/{$id}", ['status' => 'INVESTIGATING'])->assertStatus(422);
+        $this->patchJson("/api/exceptions/{$id}", ['status' => 'INVESTIGATING'])->assertStatus(403);
 
         $this->getJson("/api/shipments/{$shipment->id}/exceptions")->assertOk()->assertJsonCount(1, 'data');
         $this->assertSame(1, ShipmentException::count());
