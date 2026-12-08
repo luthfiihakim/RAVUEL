@@ -31,12 +31,12 @@ trait FakesExternalApis
 
     protected function fakeWeather(array $current = []): void
     {
-        Http::fake(['*open-meteo.com/*' => Http::response($this->weatherBody($current))]);
+        Http::fake(['https://api.open-meteo.com/*' => Http::response($this->weatherBody($current))]);
     }
 
     protected function fakeGeocoding(): void
     {
-        Http::fake(['*geocoding-api.open-meteo.com/*' => Http::response([
+        Http::fake(['https://geocoding-api.open-meteo.com/*' => Http::response([
             'results' => [
                 ['name' => 'Surabaya', 'admin1' => 'East Java', 'country' => 'Indonesia', 'latitude' => -7.24917, 'longitude' => 112.75083],
                 ['name' => 'Surabaya Port', 'country' => 'Indonesia', 'latitude' => -7.2, 'longitude' => 112.73],

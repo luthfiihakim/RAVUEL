@@ -9,13 +9,13 @@
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-3 text-sm">
                     <span class="text-gray-600">{{ count($markers) }} active {{ \Illuminate\Support\Str::plural('shipment', count($markers)) }}</span>
                     <div class="flex flex-wrap items-center gap-4 text-xs text-gray-500">
-                        <span class="inline-flex items-center gap-1"><span class="inline-block h-3 w-3 rounded-full bg-blue-600"></span>On schedule</span>
-                        <span class="inline-flex items-center gap-1"><span class="inline-block h-3 w-3 rounded-full bg-red-600"></span>Delayed</span>
-                        <span class="inline-flex items-center gap-1"><span class="inline-block h-3 w-3 rounded-full bg-gray-400"></span>Not tracked yet (shown at origin)</span>
+                        <span class="inline-flex items-center gap-1"><span class="inline-block rounded-full" style="height: 0.75rem; width: 0.75rem; background: #2563eb"></span>On schedule</span>
+                        <span class="inline-flex items-center gap-1"><span class="inline-block rounded-full" style="height: 0.75rem; width: 0.75rem; background: #dc2626"></span>Delayed</span>
+                        <span class="inline-flex items-center gap-1"><span class="inline-block rounded-full" style="height: 0.75rem; width: 0.75rem; background: #9ca3af"></span>Not tracked yet (shown at origin)</span>
                     </div>
                 </div>
 
-                <div id="fleet-map" class="h-[32rem] w-full rounded-md" style="z-index: 0"></div>
+                <div id="fleet-map" class="w-full rounded-md" style="height: 32rem; z-index: 0"></div>
             </div>
         </div>
     </div>

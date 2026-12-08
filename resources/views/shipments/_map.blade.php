@@ -2,14 +2,14 @@
     <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
         <h3 class="font-semibold text-gray-800">Route map</h3>
         <div class="flex flex-wrap items-center gap-4 text-xs text-gray-500">
-            <span class="inline-flex items-center gap-1"><span class="inline-block h-3 w-3 rounded-full bg-green-600"></span>Origin</span>
-            <span class="inline-flex items-center gap-1"><span class="inline-block h-3 w-3 rounded-full bg-red-600"></span>Destination</span>
-            <span class="inline-flex items-center gap-1"><span class="inline-block h-3 w-3 rounded-full bg-indigo-600"></span>Current position</span>
-            <span class="inline-flex items-center gap-1"><span class="inline-block h-0 w-5 border-t-2 border-dashed border-gray-400"></span>Planned route</span>
+            <span class="inline-flex items-center gap-1"><span class="inline-block rounded-full" style="height: 0.75rem; width: 0.75rem; background: #16a34a"></span>Origin</span>
+            <span class="inline-flex items-center gap-1"><span class="inline-block rounded-full" style="height: 0.75rem; width: 0.75rem; background: #dc2626"></span>Destination</span>
+            <span class="inline-flex items-center gap-1"><span class="inline-block rounded-full" style="height: 0.75rem; width: 0.75rem; background: #4f46e5"></span>Current position</span>
+            <span class="inline-flex items-center gap-1"><span class="inline-block" style="width: 1.25rem; border-top: 2px dashed #9ca3af"></span>Planned route</span>
         </div>
     </div>
 
-    <div id="shipment-map" class="h-96 w-full rounded-md" style="z-index: 0"></div>
+    <div id="shipment-map" class="w-full rounded-md" style="height: 24rem; z-index: 0"></div>
 
     <div id="weather-panel" data-url="{{ route('shipments.weather', $shipment) }}" class="mt-4 rounded-md bg-gray-50 px-4 py-3 text-sm text-gray-600">
         Loading weather…
