@@ -58,6 +58,8 @@ class ShipmentSearchFilterTest extends TestCase
             'carrier_id' => $carrier->id,
             'scenario_id' => $scenario->id,
             'is_delayed' => true,
+            'delay_minutes' => 60,
+            'delay_severity' => 'LOW',
             'expected_arrival_at' => now()->addDays(10),
             'estimated_arrival_at' => now()->addDays(10),
         ]);
