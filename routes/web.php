@@ -4,6 +4,7 @@ use App\Http\Controllers\CarrierController;
 use App\Http\Controllers\LocationController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ShipmentController;
+use App\Http\Controllers\TrackingEventController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -20,6 +21,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
     Route::resource('shipments', ShipmentController::class);
+    Route::post('shipments/{shipment}/tracking', [TrackingEventController::class, 'store'])->name('shipments.tracking.store');
     Route::resource('carriers', CarrierController::class)->except('show');
     Route::resource('locations', LocationController::class)->except('show');
 });

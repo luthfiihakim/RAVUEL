@@ -37,4 +37,10 @@ class ShipmentPolicy
     {
         return $user->isAdmin();
     }
+
+    public function addTracking(User $user, Shipment $shipment): bool
+    {
+        return $user->hasRole(UserRole::Admin, UserRole::Operator)
+            && ! $shipment->current_status->isTerminal();
+    }
 }

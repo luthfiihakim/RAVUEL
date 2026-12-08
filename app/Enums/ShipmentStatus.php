@@ -23,8 +23,24 @@ enum ShipmentStatus: string
         };
     }
 
+    public function allowedTransitions(): array
+    {
+        return match ($this) {
+            self::Created => [self::Booked, self::Cancelled],
+            self::Booked => [self::PickedUp, self::Cancelled],
+            self::PickedUp => [self::InTransit],
+            self::InTransit => [self::Delivered],
+            self::Delivered, self::Cancelled => [],
+        };
+    }
+
+    public function canTransitionTo(self $next): bool
+    {
+        return in_array($next, $this->allowedTransitions(), true);
+    }
+
     public function isTerminal(): bool
     {
-        return in_array($this, [self::Delivered, self::Cancelled], true);
+        return $this->allowedTransitions() === [];
     }
 }

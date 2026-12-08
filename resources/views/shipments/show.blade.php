@@ -66,11 +66,17 @@
                         <dd class="font-medium text-gray-900">{{ $shipment->expected_arrival_at->format('d M Y H:i') }}</dd>
                     </div>
                     <div>
-                        <dt class="text-gray-500">Estimated arrival</dt>
-                        <dd class="font-medium text-gray-900">{{ $shipment->estimated_arrival_at->format('d M Y H:i') }}</dd>
+                        <dt class="text-gray-500">{{ $shipment->delivered_at ? 'Delivered at' : 'Estimated arrival' }}</dt>
+                        <dd class="font-medium text-gray-900">{{ ($shipment->delivered_at ?? $shipment->estimated_arrival_at)->format('d M Y H:i') }}</dd>
                     </div>
                 </dl>
             </div>
+
+            @include('shipments._timeline')
+
+            @if ($canAddTracking)
+                @include('shipments._tracking-form')
+            @endif
 
             <div class="bg-white shadow-sm sm:rounded-lg overflow-x-auto">
                 <div class="px-6 py-4 font-semibold text-gray-800">Items</div>

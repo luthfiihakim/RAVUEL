@@ -85,4 +85,20 @@ class Shipment extends Model
     {
         return $this->hasMany(ShipmentItem::class);
     }
+
+    public function trackingEvents(): HasMany
+    {
+        return $this->hasMany(TrackingEvent::class)->orderBy('occurred_at')->orderBy('id');
+    }
+
+    public function currentLocationEvent(): ?TrackingEvent
+    {
+        return $this->trackingEvents()
+            ->whereNotNull('latitude')
+            ->whereNotNull('longitude')
+            ->reorder()
+            ->orderByDesc('occurred_at')
+            ->orderByDesc('id')
+            ->first();
+    }
 }

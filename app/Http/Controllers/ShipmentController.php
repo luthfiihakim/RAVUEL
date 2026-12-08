@@ -50,9 +50,17 @@ class ShipmentController extends Controller
     {
         Gate::authorize('view', $shipment);
 
-        $shipment->load(['customer', 'creator', 'carrier', 'scenario', 'origin', 'destination', 'items']);
+        $shipment->load(['customer', 'creator', 'carrier', 'scenario', 'origin', 'destination', 'items', 'trackingEvents.creator']);
 
-        return view('shipments.show', compact('shipment'));
+        $canAddTracking = Gate::allows('addTracking', $shipment);
+
+        return view('shipments.show', [
+            'shipment' => $shipment,
+            'currentLocation' => $shipment->currentLocationEvent(),
+            'canAddTracking' => $canAddTracking,
+            'locations' => $canAddTracking ? Location::orderBy('name')->get() : collect(),
+            'allowedStatuses' => $shipment->current_status->allowedTransitions(),
+        ]);
     }
 
     public function edit(Shipment $shipment)

@@ -10,6 +10,10 @@ use Illuminate\Support\Str;
 
 class ShipmentService
 {
+    public function __construct(private TrackingService $tracking)
+    {
+    }
+
     public function create(array $data, User $actor): Shipment
     {
         return DB::transaction(function () use ($data, $actor) {
@@ -24,6 +28,8 @@ class ShipmentService
             $shipment->save();
 
             $shipment->items()->createMany($items);
+
+            $this->tracking->recordCreated($shipment, $actor);
 
             return $shipment;
         });
