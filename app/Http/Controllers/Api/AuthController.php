@@ -79,7 +79,8 @@ class AuthController extends Controller
         return response()->json([
             'data' => [
                 'user' => new UserResource($user),
-                'token' => $user->createToken($deviceName)->plainTextToken,
+                'token' => $user->createToken($deviceName, ['*'], now()->addMinutes(config('security.token_ttl_minutes')))->plainTextToken,
+                'expires_at' => now()->addMinutes(config('security.token_ttl_minutes'))->toIso8601String(),
                 'token_type' => 'Bearer',
             ],
         ], $status);

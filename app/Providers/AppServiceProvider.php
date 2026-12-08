@@ -10,6 +10,8 @@ use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\URL;
+use Illuminate\Validation\Rules\Password;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -20,6 +22,18 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        Password::defaults(fn () => app()->isProduction()
+            ? Password::min(10)->letters()->mixedCase()->numbers()->uncompromised()
+            : Password::min(8));
+
+        if (config('security.force_https')) {
+            URL::forceScheme('https');
+        }
+
+        RateLimiter::for('web', function (Request $request) {
+            return Limit::perMinute(240)->by($request->user()?->id ?: $request->ip());
+        });
+
         Event::listen(Login::class, fn (Login $event) => AuditLogger::event('auth.login', $event->user->getAuthIdentifier(), [
             'email' => $event->user->email,
             'channel' => 'web',

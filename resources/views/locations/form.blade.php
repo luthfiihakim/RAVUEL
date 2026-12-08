@@ -83,7 +83,7 @@
         </div>
     </div>
 
-    <script>
+    <script nonce="{{ $cspNonce ?? '' }}">
         (function () {
             const box = document.getElementById('geo-box');
             const input = document.getElementById('geo-q');

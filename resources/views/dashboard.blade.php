@@ -108,8 +108,8 @@
         </div>
     </div>
 
-    <script>
-        (function () {
+    <script nonce="{{ $cspNonce ?? '' }}">
+        document.addEventListener('DOMContentLoaded', function () {
             const charts = @json($summary['charts']);
 
             if (typeof window.Chart === 'undefined') {
@@ -137,6 +137,6 @@
                 data: { labels: charts.exceptions.labels, datasets: [{ label: 'Exceptions', data: charts.exceptions.values, backgroundColor: '#d97706' }] },
                 options: { maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: integerAxis, x: { grid: { display: false } } } }
             });
-        })();
+       });
     </script>
 </x-app-layout>

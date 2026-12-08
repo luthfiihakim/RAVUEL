@@ -31,7 +31,7 @@ class ExternalHttp
                 )
                 ->get($url, $query);
         } catch (HttpClientException $e) {
-            Log::warning("{$service} request failed: {$e->getMessage()}");
+            Log::warning("{$service} request failed: ".$this->redact($e->getMessage()));
 
             throw new ExternalServiceException("{$service} is temporarily unavailable.", 0, $e);
         }
@@ -51,5 +51,10 @@ class ExternalHttp
         }
 
         return $json;
+    }
+
+    private function redact(string $message): string
+    {
+        return preg_replace('/(api_?key=)[^&\s\'"]+/i', '$1***', $message) ?? '';
     }
 }
