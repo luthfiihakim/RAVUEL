@@ -4,8 +4,11 @@ Shipment tracking and delay management platform built for the Web Programming 2 
 
 RAVUEL follows a shipment from booking to delivery: status transitions, an append-only tracking timeline, ETA and delay detection, exception handling, a live map, notifications, an audit log, a dashboard with KPIs, and a REST API.
 
+**Live demo:** https://ravuel.infinityfreeapp.com (free shared hosting, the first request after a pause can be slow). Demo accounts are listed below; the shared password is given in the submission notes, not in this repository.
+
 ## Contents
 
+- [Screenshots](#screenshots)
 - [Features](#features)
 - [Group scenarios](#group-scenarios)
 - [Roles and permissions](#roles-and-permissions)
@@ -19,6 +22,70 @@ RAVUEL follows a shipment from booking to delivery: status transitions, an appen
 - [Project structure](#project-structure)
 - [Documentation](#documentation)
 - [Deployment](#deployment)
+
+## Screenshots
+
+All screenshots were taken on the public demo unless noted. Image files live in [`docs/screenshots/`](docs/screenshots/).
+
+### Sign in and dashboard
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/01-login.png" alt="Login page with world map and tracking routes"><br><sub><b>Login.</b> Full-screen map background, brand first.</sub></td>
+    <td width="50%"><img src="docs/screenshots/02-dashboard-admin.png" alt="Admin dashboard with KPI cards, charts and live ticker"><br><sub><b>Admin dashboard.</b> KPI cards, charts, coloured menu and live ticker.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/10-customer-view.png" alt="Customer dashboard showing only own shipments"><br><sub><b>Customer view.</b> A customer only sees their own shipments.</sub></td>
+    <td width="50%"><img src="docs/screenshots/11-mobile.png" alt="Responsive layout on a phone"><br><sub><b>Mobile.</b> The layout adapts down to phone width.</sub></td>
+  </tr>
+</table>
+
+### Shipments, tracking and exceptions
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/03-shipments-list.png" alt="Shipment list with filters and status badges"><br><sub><b>Shipments.</b> Search, filters, status badges and delay severity.</sub></td>
+    <td width="50%"><img src="docs/screenshots/04-shipment-detail.png" alt="Shipment detail with ETA and tracking timeline"><br><sub><b>Shipment detail.</b> ETA, delay status and tracking timeline.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/05-add-event.png" alt="Adding a tracking event"><br><sub><b>Add tracking event.</b> Only valid next statuses are offered.</sub></td>
+    <td width="50%"><img src="docs/screenshots/07-exceptions.png" alt="Open and resolved exceptions with severity bars"><br><sub><b>Exceptions.</b> Open and resolved cases with severity indicators.</sub></td>
+  </tr>
+</table>
+
+### Map, notifications and audit
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/06-map.png" alt="Fleet map with planned and travelled routes"><br><sub><b>Map.</b> Leaflet and OpenStreetMap, markers differ by shape.</sub></td>
+    <td width="50%"><img src="docs/screenshots/08-notifications.png" alt="Notification dropdown"><br><sub><b>Notifications.</b> Delay escalation, exceptions and status changes.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/09-audit-log.png" alt="Audit log page"><br><sub><b>Audit log.</b> Immutable record of changes (admin only).</sub></td>
+    <td width="50%"></td>
+  </tr>
+</table>
+
+### Accessibility checks
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/12-colourblind-deuteranopia.png" alt="Dashboard under deuteranopia simulation"><br><sub><b>Deuteranopia simulation.</b> Status stays readable through icons and labels.</sub></td>
+    <td width="50%"><img src="docs/screenshots/13-colourblind-achromatopsia.png" alt="Dashboard under achromatopsia simulation"><br><sub><b>Achromatopsia (greyscale).</b> Colour is never the only cue.</sub></td>
+  </tr>
+  <tr>
+    <td colspan="2"><img src="docs/screenshots/14-lighthouse.png" alt="Lighthouse scores: Accessibility 96, Best Practices 100, SEO 91, Performance 88"><br><sub><b>Lighthouse</b> (Chrome DevTools, dashboard of the public site): Accessibility 96, Best Practices 100, SEO 91, Performance 88. The pass-through redirect warning comes from the free host's anti-bot check.</sub></td>
+  </tr>
+</table>
+
+### Tests and API
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/15-tests.png" alt="php artisan test output"><br><sub><b>Automated tests.</b> <code>php artisan test</code> against a local database.</sub></td>
+    <td width="50%"><img src="docs/screenshots/16-postman-local.png" alt="Postman login request returning 200 OK"><br><sub><b>REST API.</b> Postman against a local server (<code>POST /api/login</code>, 200 OK).</sub></td>
+  </tr>
+</table>
 
 ## Features
 
@@ -119,9 +186,9 @@ If the page looks unstyled, Vite is not running, or `public/hot` is stale: stop 
 
 | Role | Email |
 |---|---|
-| Admin | `admin@cargotrace.test` |
-| Operator | `operator@cargotrace.test` |
-| Customer | `customer1@cargotrace.test`, `customer2@cargotrace.test` |
+| Admin | `admin@ravuel.id` |
+| Operator | `operator@ravuel.id` |
+| Customer | `customer1@ravuel.id`, `customer2@ravuel.id` |
 
 The seeded password is `password`. **Never keep it on a public server.** Replace it with:
 
@@ -129,7 +196,7 @@ The seeded password is `password`. **Never keep it on a public server.** Replace
 php artisan ravuel:demo-passwords "a-long-unique-passphrase"
 ```
 
-The command updates every account whose email ends with `@cargotrace.test` and requires at least 12 characters.
+The command updates every account whose email ends with `@ravuel.id` and requires at least 12 characters.
 
 Registration on the login page always creates a **customer** account.
 
@@ -156,7 +223,9 @@ Base path `/api`. Authenticate with `POST /api/login` (returns a bearer token an
 | Notifications | `GET /notifications`, `POST /notifications/read-all`, `POST /notifications/{id}/read` |
 | Reference data | `GET/POST /carriers`, `GET/POST /locations`, `GET/PUT /scenarios` (writes are admin only) |
 
-Errors are always JSON. Rate limits: 120 requests/min per user, 5/min for login and register, 30/min for external lookups. Full reference: [`docs/API.md`](docs/API.md). Import `postman/CargoTrace.postman_collection.json` into Postman and set the `baseUrl` variable.
+Errors are always JSON. Rate limits: 120 requests/min per user, 5/min for login and register, 30/min for external lookups. Full reference: [`docs/API.md`](docs/API.md). Import `postman/CargoTrace.postman_collection.json` into Postman and set the `base_url` collection variable (for example `http://127.0.0.1:8000`).
+
+**Public demo note.** The free InfinityFree hosting puts an anti-bot check in front of every request: browsers pass it automatically, but non-browser clients (Postman, curl, `Invoke-RestMethod`) receive an HTML page instead of JSON. This is a hosting limitation, not an application bug. The API is verified by the automated tests and by Postman against a local server (`php artisan serve`). On a host without that check, such as the Oracle Always Free setup in [`docs/DEPLOY_ORACLE.md`](docs/DEPLOY_ORACLE.md), the public API works normally.
 
 ## Security
 
@@ -176,6 +245,7 @@ Summary of the measures (details in [`docs/SECURITY.md`](docs/SECURITY.md)):
 - Text contrast meets WCAG 2.1 AA (4.5:1).
 - Skip link, visible focus outlines, `prefers-reduced-motion` respected.
 - Responsive layout down to phone width.
+- Lighthouse accessibility score on the public dashboard: 96 (best practices 100, SEO 91, performance 88 on free hosting).
 
 See [`docs/DESIGN.md`](docs/DESIGN.md).
 
@@ -221,7 +291,7 @@ postman/                 Postman collection
 
 ## Deployment
 
-Two free-hosting paths are documented, see [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) to choose. In short:
+The public demo runs on **InfinityFree** shared hosting at https://ravuel.infinityfreeapp.com (package built with `deploy/build-shared-hosting.ps1`, uploaded over FTP, database imported through phpMyAdmin). Two free-hosting paths are documented, see [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) to choose. In short:
 
 - **VM (recommended when you have a card for verification)**: `deploy/oracle-setup.sh` installs nginx, PHP, MariaDB, builds the app, obtains a Let's Encrypt certificate and seeds demo data.
 - **Shared hosting without SSH**: `deploy/build-shared-hosting.ps1` builds an upload-ready package (`htdocs/`) on Windows.

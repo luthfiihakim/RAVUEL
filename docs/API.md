@@ -2,6 +2,10 @@
 
 Base URL: `http://127.0.0.1:8000/api`. All requests send `Accept: application/json`. Authentication uses Laravel Sanctum personal access tokens: `Authorization: Bearer <token>`.
 
+## Using the API on the public demo
+
+The public demo runs on free InfinityFree hosting, which serves an anti-bot JavaScript challenge (`aes.js` and a `__test` cookie) to every client that cannot run JavaScript. Browsers pass it transparently, but Postman, curl and similar clients receive an HTML page instead of JSON, even with a copied cookie, because the cookie is tied to the browser and IP address that solved it. This comes from the hosting, not from the application. Use a local server (`php artisan serve`, base URL `http://127.0.0.1:8000`) or a host without the challenge to exercise the API; the same behaviour is covered by `php artisan test`.
+
 ## Conventions
 
 - Success: `{ "data": ... }`. Lists add `links` and `meta` (pagination).
@@ -56,7 +60,7 @@ Base URL: `http://127.0.0.1:8000/api`. All requests send `Accept: application/js
 
 ```
 POST /api/login
-{ "email": "operator@cargotrace.test", "password": "password" }
+{ "email": "operator@ravuel.id", "password": "password" }
 
 POST /api/shipments/1/tracking
 Authorization: Bearer <token>

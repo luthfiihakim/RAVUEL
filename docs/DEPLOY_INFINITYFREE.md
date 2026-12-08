@@ -89,7 +89,7 @@ Control panel, phpMyAdmin, select your database, Import, choose `ravuel.sql`. If
 
 ## 7. Verify
 
-Open `https://your-subdomain/up` (200), then log in with `admin@cargotrace.test` and your passphrase. Run the smoke test from [`DEPLOYMENT.md`](DEPLOYMENT.md#smoke-test-after-deployment).
+Open `https://your-subdomain/up` (200), then log in with `admin@ravuel.id` and your passphrase. Run the smoke test from [`DEPLOYMENT.md`](DEPLOYMENT.md#smoke-test-after-deployment).
 
 Quick check that private files are protected: `https://your-subdomain/ravuel/.env` must show "403 Forbidden", never the file.
 

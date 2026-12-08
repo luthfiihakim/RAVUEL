@@ -13,7 +13,7 @@ class SetDemoPasswordsTest extends TestCase
 
     public function test_it_replaces_the_password_of_demo_accounts_only(): void
     {
-        $demo = User::factory()->create(['email' => 'admin@cargotrace.test', 'password' => 'password']);
+        $demo = User::factory()->create(['email' => 'admin@ravuel.id', 'password' => 'password']);
         $other = User::factory()->create(['email' => 'someone@example.com', 'password' => 'unchanged-secret']);
 
         $this->artisan('ravuel:demo-passwords', ['password' => 'a-long-unique-passphrase'])
@@ -27,7 +27,7 @@ class SetDemoPasswordsTest extends TestCase
 
     public function test_it_rejects_short_passwords(): void
     {
-        $demo = User::factory()->create(['email' => 'admin@cargotrace.test', 'password' => 'password']);
+        $demo = User::factory()->create(['email' => 'admin@ravuel.id', 'password' => 'password']);
 
         $this->artisan('ravuel:demo-passwords', ['password' => 'short'])->assertFailed();
 

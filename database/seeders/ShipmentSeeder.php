@@ -26,7 +26,7 @@ class ShipmentSeeder extends Seeder
             return;
         }
 
-        $operator = User::where('email', 'operator@cargotrace.test')->firstOrFail();
+        $operator = User::where('email', 'operator@ravuel.id')->firstOrFail();
         $now = now()->startOfMinute();
 
         foreach ($this->rows() as $row) {
@@ -167,7 +167,7 @@ class ShipmentSeeder extends Seeder
     {
         return [
             [
-                'scenario' => 'A', 'customer' => 'customer1@cargotrace.test', 'carrier' => 'BSF', 'origin' => 'IDJKT', 'destination' => 'NLRTM',
+                'scenario' => 'A', 'customer' => 'customer1@ravuel.id', 'carrier' => 'BSF', 'origin' => 'IDJKT', 'destination' => 'NLRTM',
                 'cargo' => 'Furniture', 'weight' => 12500, 'volume' => 48.5, 'started' => 12, 'transit' => 30, 'progress' => 3,
                 'eta_shift' => 10, 'eta_reason' => 'Vessel schedule changed after port omission.',
                 'exceptions' => [[
@@ -177,17 +177,17 @@ class ShipmentSeeder extends Seeder
                 'items' => [['Teak dining sets', 120, 6000, '940360'], ['Rattan chairs', 300, 4500, '940153']],
             ],
             [
-                'scenario' => 'A', 'customer' => 'customer2@cargotrace.test', 'carrier' => 'PML', 'origin' => 'SGSIN', 'destination' => 'DEHAM',
+                'scenario' => 'A', 'customer' => 'customer2@ravuel.id', 'carrier' => 'PML', 'origin' => 'SGSIN', 'destination' => 'DEHAM',
                 'cargo' => 'Electronics', 'weight' => 4200, 'volume' => 22, 'started' => 45, 'transit' => 28, 'progress' => 4,
                 'items' => [['LED monitors', 800, 3000, '852859'], ['Keyboards', 1500, 1200, '847160']],
             ],
             [
-                'scenario' => 'A', 'customer' => 'customer1@cargotrace.test', 'carrier' => 'TAL', 'origin' => 'MYPKG', 'destination' => 'GBFXT',
+                'scenario' => 'A', 'customer' => 'customer1@ravuel.id', 'carrier' => 'TAL', 'origin' => 'MYPKG', 'destination' => 'GBFXT',
                 'cargo' => 'Palm oil derivatives', 'weight' => 20000, 'volume' => 25, 'started' => 4, 'transit' => 33, 'progress' => 2,
                 'items' => [['Refined palm oil drums', 100, 20000, '151190']],
             ],
             [
-                'scenario' => 'B', 'customer' => 'customer2@cargotrace.test', 'carrier' => 'PML', 'origin' => 'CNSHA', 'destination' => 'USLAX',
+                'scenario' => 'B', 'customer' => 'customer2@ravuel.id', 'carrier' => 'PML', 'origin' => 'CNSHA', 'destination' => 'USLAX',
                 'cargo' => 'Machinery parts', 'weight' => 9800, 'volume' => 40, 'started' => 9, 'transit' => 20, 'progress' => 3,
                 'eta_shift' => 20, 'eta_reason' => 'Typhoon rerouting added extra sailing time.',
                 'exceptions' => [[
@@ -198,12 +198,12 @@ class ShipmentSeeder extends Seeder
                 'items' => [['CNC spare parts', 500, 9800, '848390']],
             ],
             [
-                'scenario' => 'B', 'customer' => 'customer1@cargotrace.test', 'carrier' => 'PML', 'origin' => 'KRPUS', 'destination' => 'USLAX',
+                'scenario' => 'B', 'customer' => 'customer1@ravuel.id', 'carrier' => 'PML', 'origin' => 'KRPUS', 'destination' => 'USLAX',
                 'cargo' => 'Industrial robots', 'weight' => 3500, 'volume' => 18, 'started' => 2, 'transit' => 17, 'progress' => 1,
                 'items' => [['Robot arms', 12, 3500, '847950']],
             ],
             [
-                'scenario' => 'B', 'customer' => 'customer2@cargotrace.test', 'carrier' => 'BSF', 'origin' => 'IDSUB', 'destination' => 'USLAX',
+                'scenario' => 'B', 'customer' => 'customer2@ravuel.id', 'carrier' => 'BSF', 'origin' => 'IDSUB', 'destination' => 'USLAX',
                 'cargo' => 'Coffee beans', 'weight' => 18000, 'volume' => 33, 'started' => 20, 'transit' => 30, 'progress' => 3,
                 'eta_shift' => 5, 'eta_reason' => 'Short waiting time for berth at transshipment port.',
                 'exceptions' => [[
@@ -217,7 +217,7 @@ class ShipmentSeeder extends Seeder
                 'items' => [['Arabica coffee bags', 300, 18000, '090111']],
             ],
             [
-                'scenario' => 'C', 'customer' => 'customer1@cargotrace.test', 'carrier' => 'ABS', 'origin' => 'SGSIN', 'destination' => 'AUSYD',
+                'scenario' => 'C', 'customer' => 'customer1@ravuel.id', 'carrier' => 'ABS', 'origin' => 'SGSIN', 'destination' => 'AUSYD',
                 'cargo' => 'Consumer goods', 'weight' => 7600, 'volume' => 30, 'started' => 30, 'transit' => 12, 'progress' => 4,
                 'delivery_offset' => 15,
                 'eta_shift' => 15, 'eta_reason' => 'Waiting for corrected import documents.',
@@ -229,12 +229,12 @@ class ShipmentSeeder extends Seeder
                 'items' => [['Kitchenware sets', 2000, 7600, '732393']],
             ],
             [
-                'scenario' => 'C', 'customer' => 'customer2@cargotrace.test', 'carrier' => 'BSF', 'origin' => 'IDJKT', 'destination' => 'AUMEL',
+                'scenario' => 'C', 'customer' => 'customer2@ravuel.id', 'carrier' => 'BSF', 'origin' => 'IDJKT', 'destination' => 'AUMEL',
                 'cargo' => 'Textiles', 'weight' => 5400, 'volume' => 26, 'started' => 1, 'transit' => 15, 'progress' => 0,
                 'items' => [['Cotton garments', 5000, 5400, '620520']],
             ],
             [
-                'scenario' => 'C', 'customer' => 'customer1@cargotrace.test', 'carrier' => 'ABS', 'origin' => 'MYPKG', 'destination' => 'AUBNE',
+                'scenario' => 'C', 'customer' => 'customer1@ravuel.id', 'carrier' => 'ABS', 'origin' => 'MYPKG', 'destination' => 'AUBNE',
                 'cargo' => 'Rubber products', 'weight' => 11000, 'volume' => 36, 'started' => 8, 'transit' => 13, 'progress' => 3,
                 'eta_shift' => 30, 'eta_reason' => 'Import permit renewal still pending at destination.',
                 'exceptions' => [[

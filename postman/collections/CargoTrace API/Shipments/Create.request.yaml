@@ -1,0 +1,36 @@
+$kind: http-request
+url: "{{base_url}}/api/shipments"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "customer_id": 4,
+      "carrier_id": 1,
+      "scenario_id": 1,
+      "origin_location_id": 1,
+      "destination_location_id": 2,
+      "cargo_type": "Electronics",
+      "weight_kg": 1200.5,
+      "volume_cbm": 12.3,
+      "expected_departure_at": "2026-12-01T08:00:00+07:00",
+      "expected_arrival_at": "2026-12-20T08:00:00+07:00",
+      "items": [
+        {
+          "description": "Laptops",
+          "quantity": 10,
+          "weight_kg": 50,
+          "hs_code": "8471"
+        }
+      ]
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('201',()=>pm.response.to.have.status(201));
+      pm.collectionVariables.set('shipment_id',pm.response.json().data.id);
+    language: text/javascript
+order: 2000

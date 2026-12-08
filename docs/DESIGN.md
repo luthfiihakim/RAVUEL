@@ -48,6 +48,13 @@ Chart and marker colours were checked with the Machado et al. (2009) simulation 
 
 Status chart colours: Created `#C3CDDA`, Booked `#56B4E9`, Picked up `#CC79A7`, In transit `#0A64A8`, Delivered `#009E73`, Cancelled `#46566D`.
 
+## How to check the design yourself
+
+1. **Browser simulation (no install).** Chrome or Edge: open DevTools (`F12`), press `Ctrl+Shift+P`, type `Rendering` and choose *Show Rendering*, then set *Emulate vision deficiencies* to protanopia, deuteranopia, tritanopia or achromatopsia. Check the dashboard chart, status badges, severity bars and map markers on each setting. Status must stay readable through the icon, the label and the bar count, not only the colour.
+2. **Greyscale test.** Choose *Achromatopsia* in the same list. If every state can still be told apart, colour is not the only cue.
+3. **Contrast.** Lighthouse (DevTools, *Lighthouse*, Accessibility) reports contrast and missing labels; the target is a score of 90 or more.
+4. **Keyboard.** Tab through a page: focus must always be visible, and the skip link must appear first.
+
 ## Other accessibility details
 
 - Skip-to-content link, visible 3 px focus outline on every interactive element.

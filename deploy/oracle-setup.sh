@@ -120,7 +120,7 @@ certbot --nginx -d "${DOMAIN}" --non-interactive --agree-tos -m "${EMAIL}" --red
 echo
 echo "Done. Open https://${DOMAIN}"
 if [ "${SEED}" -eq 1 ]; then
-    echo "Demo accounts (admin@cargotrace.test, operator@cargotrace.test, customer1@cargotrace.test, customer2@cargotrace.test)"
+    echo "Demo accounts (admin@ravuel.id, operator@ravuel.id, customer1@ravuel.id, customer2@ravuel.id)"
     echo "Password for all of them: ${ADMIN_PASS}"
     echo "Save it now, it is not stored anywhere else."
 fi

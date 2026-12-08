@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{base_url}}/api/locations"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: type
+    value: port
+    disabled: true
+order: 3000

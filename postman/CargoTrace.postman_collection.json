@@ -61,7 +61,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"admin@cargotrace.test\",\n  \"password\": \"password\"\n}"
+              "raw": "{\n  \"email\": \"admin@ravuel.id\",\n  \"password\": \"password\"\n}"
             },
             "auth": {
               "type": "noauth"
@@ -107,7 +107,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"operator@cargotrace.test\",\n  \"password\": \"password\"\n}"
+              "raw": "{\n  \"email\": \"operator@ravuel.id\",\n  \"password\": \"password\"\n}"
             },
             "auth": {
               "type": "noauth"
@@ -153,7 +153,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"customer1@cargotrace.test\",\n  \"password\": \"password\"\n}"
+              "raw": "{\n  \"email\": \"customer1@ravuel.id\",\n  \"password\": \"password\"\n}"
             },
             "auth": {
               "type": "noauth"

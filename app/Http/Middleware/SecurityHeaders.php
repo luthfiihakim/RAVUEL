@@ -60,8 +60,9 @@ class SecurityHeaders
 
     private function policy(string $nonce): string
     {
-        $dev = Vite::isRunningHot() ? ' http://localhost:5173 http://127.0.0.1:5173 http://[::1]:5173' : '';
-        $devSockets = Vite::isRunningHot() ? ' ws://localhost:5173 ws://127.0.0.1:5173 ws://[::1]:5173' : '';
+        $hot = Vite::isRunningHot();
+        $dev = $hot ? ' http:' : '';
+        $devSockets = $hot ? ' ws:' : '';
 
         $directives = [
             "default-src 'self'",

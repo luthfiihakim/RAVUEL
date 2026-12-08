@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Hash;
 
 class SetDemoPasswords extends Command
 {
-    protected $signature = 'ravuel:demo-passwords {password : New password for the demo accounts (at least 12 characters)} {--domain=cargotrace.test : Email domain that identifies the demo accounts}';
+    protected $signature = 'ravuel:demo-passwords {password : New password for the demo accounts (at least 12 characters)} {--domain=ravuel.id : Email domain that identifies the demo accounts}';
 
     protected $description = 'Replace the seeded demo password on every demo account before the app is exposed publicly';
 

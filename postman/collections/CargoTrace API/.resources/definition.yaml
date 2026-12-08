@@ -1,0 +1,13 @@
+$kind: collection
+description: ""
+variables:
+  base_url: http://127.0.0.1:8000
+  token: ""
+  shipment_id: "1"
+  exception_id: "1"
+auth:
+  - id: 04d1d39d-5c25-41ea-af1e-cfee1aedf4f8
+    type: bearer
+    name: bearer auth
+    credentials:
+      token: "{{token}}"

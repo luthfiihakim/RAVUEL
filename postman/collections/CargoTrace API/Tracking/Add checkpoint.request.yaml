@@ -1,0 +1,16 @@
+$kind: http-request
+url: "{{base_url}}/api/shipments/{{shipment_id}}/tracking"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "event_type": "CHECKPOINT",
+      "occurred_at": "2026-11-24T10:00:00+07:00",
+      "location_id": 1,
+      "description": "Arrived at port"
+    }
+order: 3000

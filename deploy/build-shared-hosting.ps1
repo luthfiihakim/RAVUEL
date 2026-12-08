@@ -1,4 +1,4 @@
-param(
+﻿param(
     [string]$EnvFile = ".env.production",
     [string]$Out = "deploy-package"
 )
@@ -20,7 +20,7 @@ $envText = Get-Content $EnvFile -Raw
 if ($envText -notmatch "(?m)^APP_KEY=base64:.+") { throw "APP_KEY in $EnvFile is empty. Run: php artisan key:generate --show" }
 if ($envText -match "(?m)^APP_DEBUG=true") { throw "APP_DEBUG must be false in $EnvFile." }
 
-$work = Join-Path $env:TEMP "ravuel-build"
+$work = Join-Path (Split-Path $root -Parent) "ravuel-build"
 if (Test-Path $work) { Remove-Item $work -Recurse -Force }
 New-Item -ItemType Directory -Path $work | Out-Null
 

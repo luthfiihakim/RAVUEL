@@ -1,0 +1,18 @@
+$kind: http-request
+url: "{{base_url}}/api/scenarios/1"
+method: PUT
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "name": "Scenario A",
+      "route_label": "Route A",
+      "delay_threshold_hours": 12,
+      "primary_exception_type": "CUSTOMS_HOLD",
+      "kpi": "on_time_rate",
+      "is_active": true
+    }
+order: 6000
