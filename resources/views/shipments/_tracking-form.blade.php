@@ -75,7 +75,7 @@
         </div>
     </form>
 
-    <script>
+    <script nonce="{{ $cspNonce ?? '' }}">
         const eventType = document.getElementById('event_type');
         const statusWrapper = document.getElementById('status-wrapper');
 

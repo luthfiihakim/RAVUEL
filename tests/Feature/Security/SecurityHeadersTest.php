@@ -93,6 +93,7 @@ class SecurityHeadersTest extends TestCase
             route('shipments.show', $shipment),
             route('locations.create'),
             route('shipments.index'),
+            route('shipments.create'),
         ];
 
         foreach ($pages as $url) {

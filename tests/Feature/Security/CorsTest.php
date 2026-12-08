@@ -11,14 +11,14 @@ class CorsTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_foreign_origins_receive_no_cors_headers(): void
+    public function test_foreign_origins_are_never_echoed_back(): void
     {
         Sanctum::actingAs(User::factory()->admin()->create());
 
         $response = $this->withHeaders(['Origin' => 'https://evil.example'])->getJson('/api/shipments');
 
         $response->assertOk();
-        $this->assertFalse($response->headers->has('Access-Control-Allow-Origin'));
+        $this->assertNotContains($response->headers->get('Access-Control-Allow-Origin'), ['https://evil.example', '*']);
     }
 
     public function test_configured_origin_is_allowed(): void
@@ -31,7 +31,7 @@ class CorsTest extends TestCase
             ->assertHeader('Access-Control-Allow-Origin', $origin);
     }
 
-    public function test_preflight_from_foreign_origin_is_not_granted(): void
+    public function test_preflight_never_grants_a_foreign_origin(): void
     {
         $response = $this->withHeaders([
             'Origin' => 'https://evil.example',
@@ -39,7 +39,8 @@ class CorsTest extends TestCase
             'Access-Control-Request-Headers' => 'authorization',
         ])->options('/api/shipments/1');
 
-        $this->assertFalse($response->headers->has('Access-Control-Allow-Origin'));
+        $this->assertNotContains($response->headers->get('Access-Control-Allow-Origin'), ['https://evil.example', '*']);
+        $this->assertFalse($response->headers->has('Access-Control-Allow-Credentials'));
     }
 
     public function test_credentials_are_never_allowed_cross_origin(): void

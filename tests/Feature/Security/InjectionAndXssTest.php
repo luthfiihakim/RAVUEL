@@ -69,7 +69,7 @@ class InjectionAndXssTest extends TestCase
 
         $this->postJson("/api/shipments/{$id}/tracking", [
             'event_type' => 'CHECKPOINT',
-            'occurred_at' => now()->subMinute()->toIso8601String(),
+            'occurred_at' => now()->toIso8601String(),
             'location_name' => '<script>XSS_MARKER_PLACE</script>',
             'latitude' => 1.1,
             'longitude' => 103.1,

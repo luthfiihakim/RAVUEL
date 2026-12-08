@@ -164,7 +164,7 @@
         </div>
     </template>
 
-    <script>
+    <script nonce="{{ $cspNonce ?? '' }}">
         const container = document.getElementById('items');
         const template = document.getElementById('item-template');
         let index = 0;
